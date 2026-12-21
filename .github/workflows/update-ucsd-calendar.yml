@@ -1,0 +1,73 @@
+name: Update UCSD calendar
+
+# Reads UCSD's academic calendar pages on the 1st of each month and commits
+# ucsd_calendar.js when the list of quarters has changed. index.html uses that
+# file to open the current week of the quarter.
+# GitHub pauses scheduled workflows in a public repository after 60 days without
+# repository activity. Re-enable this one on the repository's Actions tab.
+
+on:
+  schedule:
+    - cron: "23 13 1 * *" # 13:23 UTC on the 1st of each month
+  workflow_dispatch:
+    inputs:
+      rebuild_site:
+        description: "Ask GitHub Pages to rebuild the site even if the calendar file did not change"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: update-ucsd-calendar
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          packages: |
+            any::tidyverse
+            any::rvest
+
+      - name: Read UCSD's calendar pages
+        run: Rscript scripts/make_ucsd_calendar.R
+
+      # The script stamps the file with today's date, so compare everything except that line.
+      - name: Keep the new file only if the quarters changed
+        id: diff
+        run: |
+          if diff <(git show HEAD:ucsd_calendar.js | grep -v '^// Written') <(grep -v '^// Written' ucsd_calendar.js); then
+            git checkout -- ucsd_calendar.js
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No change in the quarters."
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Commit the new file
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ucsd_calendar.js
+          git commit -m "Update ucsd_calendar.js from UCSD's calendar pages"
+          git push
+
+      # A commit pushed by a workflow does not start a Pages build, so ask for one.
+      - name: Ask GitHub Pages to rebuild the site
+        if: steps.diff.outputs.changed == 'true' || inputs.rebuild_site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"

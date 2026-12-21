@@ -13,6 +13,11 @@
 
   gtag('config', 'G-H8YZ126VNH');
 </script>
+<style>
+details.week { margin: 0.6em 0; }
+details.week > summary { cursor: pointer; }
+</style>
+<script src="ucsd_calendar.js"></script>
 </head>
 <body>
  <h3>UCSD MGT 100/100R: Customer Analytics</h3>
@@ -29,7 +34,7 @@ Kenneth C. Wilbur</a>
 <p>
 ================================================
 <p>
-<b>Readings, Videos, Slides and R Scripts</b>: The links below provide the latest versions of all course content. Each content week lists its steps in order.
+<b>Readings, Videos, Slides and R Scripts</b>: The links below provide the latest versions of all course content. Each week lists its steps in order.
 <p>
 <b>Assignments, coding competitions and grades</b>: Available on <a href="https://canvas.ucsd.edu" target="_blank">Canvas</a>.
 <p>
@@ -46,8 +51,8 @@ Kenneth C. Wilbur</a>
  Canvas</a> |
  <a href="https://piazza.com/ucsd/winter2027/mgt100/info" target="_blank">
  Piazza</a> 
- <p style="margin-bottom: 0">
-Week 1: Visualization, Intro
+ <details class="week" data-week="1" open>
+<summary>Week 1: Visualization, Intro</summary>
 <ol style="margin-top: 0; margin-bottom: 0">
 <li>Read the <!a href="https://kennethcwilbur.github.io/mgt100/mgt100_syllabus_spr2026.pdf" target="_blank">syllabus</a>; install or update <a href="https://cran.r-project.org/" target="_blank">R</a>, <a href="https://docs.posit.co/ide/user/download.html" target="_blank">Rstudio</a> and <a href="https://tidyverse.org/packages/" target="_blank">Tidyverse</a></li>
 <li>Watch the <!a href="https://youtu.be/SUjxY7iyBFM" target="_blank">video</a> | Slides: <!a href="https://kennethcwilbur.github.io/mgt100/mgt100-01.html" target="_blank">Web</a>, <!a href="https://kennethcwilbur.github.io/mgt100/mgt100-01.pdf" target="_blank">PDF</a></li>
@@ -55,9 +60,10 @@ Week 1: Visualization, Intro
 <li>Run the <!a href="https://kennethcwilbur.github.io/mgt100/mgt100_01_script.R" target="_blank">R script</a></li>
 <li>Complete the coding competition</li>
 </ol>
+</details>
 
- <p style="margin-bottom: 0">
-Week 2: Segmentation, Mapping, Text
+ <details class="week" data-week="2">
+<summary>Week 2: Segmentation, Mapping, Text</summary>
 <ol style="margin-top: 0; margin-bottom: 0">
 <li><a href="https://www.qualtrics.com/experience-management/brand/what-is-market-segmentation/" target="_blank">Read</a> and <a href="https://www.youtube.com/watch?v=FgakZw6K1QQ" target="_blank">watch</a></li>
 <li>Watch the <!a href="https://youtu.be/eSCCL93Vhgg" target="_blank">video</a> | Slides: <!a href="https://kennethcwilbur.github.io/mgt100/mgt100-02.html" target="_blank">Web</a>, <!a href="https://kennethcwilbur.github.io/mgt100/mgt100-02.pdf" target="_blank">PDF</a></li>
@@ -65,8 +71,9 @@ Week 2: Segmentation, Mapping, Text
 <li>Run the <!a href="https://kennethcwilbur.github.io/mgt100/mgt100_02_script.R" target="_blank">R script</a></li>
 <li>Complete the coding competition</li>
 </ol>
-<p style="margin-bottom: 0">
-Week 3: Demand Modeling
+</details>
+<details class="week" data-week="3">
+<summary>Week 3: Demand Modeling</summary>
 <ol style="margin-top: 0; margin-bottom: 0">
 <li><a href="https://drive.google.com/file/d/1JkGjfXkF1A6VflVJZYZn5RPKTPn8GRzP/view?usp=drive_link" target="_blank">Read</a> sections 3.1, 3.3 & 3.9. Read other sections if they interest you.</li>
 <li>Watch the <!a href="https://youtu.be/zR08WdD096w" target="_blank">video</a> | Slides: <!a href="https://kennethcwilbur.github.io/mgt100/mgt100-03.html" target="_blank">Web</a>, <!a href="https://kennethcwilbur.github.io/mgt100/mgt100-03.pdf" target="_blank">PDF</a></li>
@@ -74,15 +81,17 @@ Week 3: Demand Modeling
 <li>Run the <!a href="https://kennethcwilbur.github.io/mgt100/mgt100_03_script.R" target="_blank">R script</a></li>
 <li>Complete the coding competition</li>
 </ol>
-<p style="margin-bottom: 0">
-Week 4: Midterm 1
+</details>
+<details class="week" data-week="4">
+<summary>Week 4: Midterm 1</summary>
 <ol style="margin-top: 0; margin-bottom: 0">
 <li>Download the <!a href="https://kennethcwilbur.github.io/mgt100/MGT 100 Practice Quiz 1, covering content in Weeks 1-3.pdf" target="_blank">practice quiz</a></li>
 <li>Complete the midterm quiz at <a href="https://tritontesting.ucsd.edu/computer-based-testing/students/index.html" target="_blank">CBTF</a></li>
 <li>Submit the coding exercise on <a href="https://canvas.ucsd.edu" target="_blank">Canvas</a></li>
 </ol>
-<p style="margin-bottom: 0">
-Week 5: Heterogeneous Demand Modeling
+</details>
+<details class="week" data-week="5">
+<summary>Week 5: Heterogeneous Demand Modeling</summary>
 <ol style="margin-top: 0; margin-bottom: 0">
 <li><!a href="https://www.youtube.com/watch?v=Su2qIrTmv1c" target="_blank">Watch</a> and <a href="https://drive.google.com/file/d/1eRMaCe9UM3IQnl-vQtkGN_kny9j6Dxlq/view?usp=sharing" target="_blank">Read</a> sections 6.1, 6.2 & 6.8. Read other sections if they interest you.</li>
 <li>Watch the <!a href="https://youtu.be/EnCGN4SfqIk" target="_blank">video</a> | Slides: <!a href="https://kennethcwilbur.github.io/mgt100/mgt100-05.html" target="_blank">Web</a>, <!a href="https://kennethcwilbur.github.io/mgt100/mgt100-05.pdf" target="_blank">PDF</a></li>
@@ -90,8 +99,9 @@ Week 5: Heterogeneous Demand Modeling
 <li>Run the <!a href="https://kennethcwilbur.github.io/mgt100/mgt100_05_script.R" target="_blank">R script</a></li>
 <li>Complete the coding competition</li>
 </ol>
-<p style="margin-bottom: 0">
-Week 6: Pricing
+</details>
+<details class="week" data-week="6">
+<summary>Week 6: Pricing</summary>
 <ol style="margin-top: 0; margin-bottom: 0">
 <li>Do the <a href="https://drive.google.com/file/d/1erlBE9MvuzW1S6wPBLXhEcTEc7zb4eWl/view?usp=sharing" target="_blank">reading</a></li>
 <li>Watch the <!a href="https://youtu.be/0yPKJcbVQZM" target="_blank">video</a> | Slides: <!a href="https://kennethcwilbur.github.io/mgt100/mgt100-06.html" target="_blank">Web</a>, <!a href="https://kennethcwilbur.github.io/mgt100/mgt100-06.pdf" target="_blank">PDF</a></li>
@@ -99,8 +109,9 @@ Week 6: Pricing
 <li>Run the <!a href="https://kennethcwilbur.github.io/mgt100/mgt100_06_script.R" target="_blank">R script</a></li>
 <li>Complete the coding competition</li>
 </ol>
-<p style="margin-bottom: 0">
-Week 7: Branding & Advertising
+</details>
+<details class="week" data-week="7">
+<summary>Week 7: Branding & Advertising</summary>
 <ol style="margin-top: 0; margin-bottom: 0">
 <li>Do the <a href="https://drive.google.com/file/d/1-G8kqaShiF9H0FwLsc3tGoZ9k2Jr-Sr3/view?usp=sharing" target="_blank">reading</a></li>
 <li>Watch the <!a href="https://youtu.be/mivglA0PgBo" target="_blank">video</a> | Slides: <!a href="https://kennethcwilbur.github.io/mgt100/mgt100-07.html" target="_blank">Web</a>, <!a href="https://kennethcwilbur.github.io/mgt100/mgt100-07.pdf" target="_blank">PDF</a></li>
@@ -108,8 +119,9 @@ Week 7: Branding & Advertising
 <li>Run the <!a href="https://kennethcwilbur.github.io/mgt100/mgt100_07_script.R" target="_blank">R script</a></li>
 <li>Complete the coding competition</li>
 </ol>
-<p style="margin-bottom: 0">
-Week 8: Predictive Customer Analytics
+</details>
+<details class="week" data-week="8">
+<summary>Week 8: Predictive Customer Analytics</summary>
 <ol style="margin-top: 0; margin-bottom: 0">
 <li>Do the <a href="https://drive.google.com/file/d/1eitW-EncbPxkOFWiGSzeaLXpQkVEh4pa/view?usp=drive_link" target="_blank">reading</a></li>
 <li>Watch the <!a href="https://youtu.be/yrsxKfFDvAU" target="_blank">video</a> | Slides: <!a href="https://kennethcwilbur.github.io/mgt100/mgt100-08.html" target="_blank">Web</a>, <!a href="https://kennethcwilbur.github.io/mgt100/mgt100-08.pdf" target="_blank">PDF</a></li>
@@ -117,21 +129,24 @@ Week 8: Predictive Customer Analytics
 <li>Run the <!a href="https://kennethcwilbur.github.io/mgt100/mgt100_08_script.R" target="_blank">R script</a></li>
 <li>Complete the coding competition</li>
 </ol>
-<p style="margin-bottom: 0">
-Week 9: Customers+Finance
+</details>
+<details class="week" data-week="9">
+<summary>Week 9: Customers+Finance</summary>
 <ol style="margin-top: 0; margin-bottom: 0">
 <li>Do the <a href="https://drive.google.com/file/d/1ecIG-M1tVPjf5NchE7ScvGDCCJv4Ry1K/view?usp=sharing" target="_blank">reading</a></li>
 <li>Watch the <!a href="https://youtu.be/CNz8VrHd4cU" target="_blank">video</a> | Slides: <!a href="https://kennethcwilbur.github.io/mgt100/mgt100-09.html" target="_blank">Web</a>, <!a href="https://kennethcwilbur.github.io/mgt100/mgt100-09.pdf" target="_blank">PDF</a></li>
 <li>Turn in notes and engage on <a href="https://piazza.com/ucsd/winter2027/mgt100/info" target="_blank">Piazza</a></li>
 <li style="list-style-type: none">No R Script or Coding Competition</li>
 </ol>
-<p style="margin-bottom: 0">
-Week 10: Midterm 2
+</details>
+<details class="week" data-week="10">
+<summary>Week 10: Midterm 2</summary>
 <ol style="margin-top: 0; margin-bottom: 0">
 <li>Download the <!a href="https://kennethcwilbur.github.io/mgt100/mgt100_practice_quiz_w5-9.pdf" target="_blank">practice quiz</a></li>
 <li>Complete the midterm quiz at <a href="https://tritontesting.ucsd.edu/computer-based-testing/students/index.html" target="_blank">CBTF</a></li>
 <li>Submit the coding exercise on <a href="https://canvas.ucsd.edu" target="_blank">Canvas</a></li>
 </ol>
+</details>
 <p>
 
 <p>
@@ -174,4 +189,32 @@ p>
 ================================================>
  <!details>
  <p>
+<script>
+// Opens the current week of the UCSD quarter. Week 1 stays open on every other date.
+// ucsd_calendar.js lists the first day of instruction of each quarter, read from UCSD's academic calendar pages.
+(function () {
+  // Today's date in San Diego. To test another date, add ?date=2027-02-10 to the page address.
+  var p = {};
+  new Intl.DateTimeFormat("en-US", {timeZone: "America/Los_Angeles", year: "numeric", month: "2-digit", day: "2-digit"})
+    .formatToParts(new Date()).forEach(function (part) { p[part.type] = part.value; });
+  var testDate = new URLSearchParams(location.search).get("date");
+  var today = Date.parse(testDate || (p.year + "-" + p.month + "-" + p.day)) / 86400000;   // counted in days
+
+  var openWeek = 1;
+  (window.UCSD_QUARTERS || []).forEach(function (q) {
+    var begins = Date.parse(q.instruction_begins) / 86400000;
+    var weekday = new Date(q.instruction_begins).getUTCDay();   // 1 = Monday, 4 = Thursday
+    // Weeks start on Mondays. Week 1 starts on the Monday of the week instruction begins,
+    // or on the next Monday when instruction begins on a Thursday or Friday (UCSD's fall "week 0").
+    var week1Monday = begins - (weekday - 1) + (weekday >= 4 ? 7 : 0);
+    var week = Math.floor((today - week1Monday) / 7) + 1;
+    if (week >= 1 && week <= 10) openWeek = week;
+    if (week == 11) openWeek = 10;   // finals week
+  });
+
+  document.querySelectorAll("details.week").forEach(function (d) {
+    d.open = (d.dataset.week == openWeek);
+  });
+})();
+</script>
 </body>

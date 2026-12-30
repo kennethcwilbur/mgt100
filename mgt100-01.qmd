@@ -38,7 +38,7 @@ Dog<-Draymond || Dray || Click Clack || Major Jealous<br> Cat<-Luka || Liquid ||
 ::: notes
 :::
 
-## Where we are
+##
 
 ![](images/timeline_wk01.png){fig-align="center" height="400px"}
 

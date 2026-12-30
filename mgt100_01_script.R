@@ -9,6 +9,7 @@
 #   6. Bivariate plots
 #
 # New to R or RStudio? Run mgt100_00_script.R first.
+# You can download mgt100_00_script.R at https://kennethcwilbur.github.io/mgt100/mgt100_00_script.R
 # Run one block at a time: put the cursor on a line and press Ctrl+Enter (Windows) or Cmd+Return (Mac).
 # Tags:
 #   PREDICT  guess the output before you run the next block

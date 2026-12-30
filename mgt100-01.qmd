@@ -6,19 +6,21 @@ author:
     affiliations:
       - name: Professor of Marketing and Analytics
       - name: University of California, San Diego
-  - name: "<a href='https://www.linkedin.com/in/dyavorsky/' target='_blank'>Daniel Yavorsky</a>"
-    affiliations:
-      - name: SVP-Analytics
-      - name: GBK Collective
 date: today
-date-format: "[This version: ]MMMM YYYY[ | License: CC BY 4.0 | We use javascript to track readership.<br>We welcome reuse with attribution. Please share widely.]"
+date-format: "[This version: 2027 | License: CC BY 4.0 | We welcome reuse with attribution. We use javascript to track readership.]"
 format:
   clean-revealjs:
     slide-number: c
     chalkboard:
       buttons: false
     css: custom.css
-    include-in-header: gtag.html
+    include-in-header:
+      - gtag.html
+      - text: |
+          <style>
+            .reveal .slides section .callout.callout-note { margin-left: 30px; }
+          </style>
+    include-after-body: break_timer.html
 ---
 
 ##
@@ -26,7 +28,29 @@ format:
 ![](images/kenfam.png){fig-align="center" height="450px"}
 
 ::: {.callout-note appearance="minimal"}
-Dog==Draymond || Dray || Click Clack || Major Jealous<br> Cat==Luka || Liquid || Hunter || Captain Kitty
+Dog<-Draymond || Dray || Click Clack || Major Jealous<br> Cat<-Luka || Liquid || Hunter || Captain Kitty
+:::
+
+::: {.source-url}
+[kennethcwilbur.com](https://kennethcwilbur.com){target="_blank"}
+:::
+
+::: notes
+:::
+
+## Where we are
+
+![](images/timeline_wk01.png){fig-align="center" height="400px"}
+
+::: {.callout-note appearance="minimal"}
+We start with data visualization because this is the most important step in customer analytics.
+:::
+
+::: {.source-url}
+[Class syllabus](https://kennethcwilbur.github.io/mgt100/mgt100_syllabus.pdf){target="_blank"}
+:::
+
+::: notes
 :::
 
 # Data Visualizations (Viz)
@@ -39,12 +63,15 @@ Dog==Draymond || Dray || Click Clack || Major Jealous<br> Cat==Luka || Liquid ||
 [Tukey (1977)](https://archive.org/details/exploratorydataa0000tuke_7616){target="_blank"}
 :::
 
+::: notes
+:::
+
 ## Data Viz are older than 0
 
-![](images/oldviz.png){fig-align="center" height="400px"}
+![](images/oldviz_side_by_side.png){fig-align="center" height="320px"}
 
 ::: {.callout-note appearance="minimal"}
-This ancient Mesopotamian clay tablet is estimated to be nearly 4,000 years old. Data visualization is older than English and older than zero. Are those blanks zeros or missing values?
+This ancient Mesopotamian clay tablet is estimated to be about 4,000 years old. Data visualization is older than English and older than zero. Are those blanks zeros or missing values?
 :::
 
 ::: {.source-url}
@@ -66,7 +93,7 @@ This ancient Mesopotamian clay tablet is estimated to be nearly 4,000 years old.
 ![](images/oldviz2.png){fig-align="center" height="400px"}
 
 ::: {.callout-note appearance="minimal"}
-This attempted translation shows what appears to be accounting for construction labor. Columns B and E look like duplicates, and A appears to sum B and F. Are those blanks zeros or missing data?
+This attempted translation shows what appears to be accounting for construction labor. Columns B and E look like duplicates, and A appears to sum B and F. So that implies the blanks are probably zeros.
 :::
 
 ::: notes
@@ -107,15 +134,29 @@ Does the graph show how much a person's cancer risk changes when they change the
 
 ## Viz can build trust, understanding
 
-- Humans are great at interpreting visual patterns
-- Can reveal unexpected data properties
+:::: {.columns}
+
+::: {.column width="40%"}
+::: {style="font-size: 1.1em;"}
 - Understandable to non-specialists, including managers and customers
 - Viz are *lingua franca* across disciplines
 - Easily replicated -> More easily trusted
-- Viz succeed when they raise deeper questions
-    - Asking the next question indicates acceptance; facts prompt explanations
-    - "I wonder why that is...." or "Maybe that's because..."
-    - Viz usually won't settle major debates, but viz is the first step
+:::
+:::
+
+::: {.column width="60%"}
+![](images/trustgap.png){fig-align="center" height="340px"}
+:::
+
+::::
+
+::: {.callout-note appearance="minimal"}
+Reasons for mistrust include past episodes of non-reliability; lack of control, relevance or understanding; complexity; concerns about accuracy, quality, and robustness.
+:::
+
+::: {.source-url}
+[KPMG](https://drive.google.com/file/d/1yW6ha_XKUmoxEo6VEZ5yQVWiHaPa_Pm6/view?usp=sharing){target="_blank"}
+:::
 
 ::: notes
 - Pictures are easier than models or tables
@@ -125,27 +166,57 @@ Does the graph show how much a person's cancer risk changes when they change the
 
 ##
 
-![](images/owid_population_growth.png){fig-align="center" height="420px"}
+![](images/owid_population_growth_2022.png){fig-align="center" height="420px"}
 
 ::: {.callout-note appearance="minimal"}
-The world population curve has a sigmoid shape, also known as an S curve, in which growth increases and later decreases. A pop science book, *Population Bomb* by Ehrlich (1968), forecast mass starvation, since population was increasing exponentially but food production was increasing linearly. Why was Ehrlich's forecast so far from correct?
+The world population curve has recently had a sigmoid shape, also known as an S curve, in which growth increases and later decreases.
 :::
 
 ::: {.source-url}
 [Our World in Data](https://docs.google.com/presentation/d/1wQD2O976nyZdn4qm7OFSY9FTBCaVVTY4hEnyh3_EYas/edit?slide=id.p7#slide=id.p7){target="_blank"}
 :::
 
-![](images/popbomb.jpg){.absolute top="100" right="20" height="270px"}
-
 ::: notes
 - Population curve is a textbook sigmoid/S-curve
 - Growth rate peaked ~1962 at ~2.1%/year, now ~1%/year
 - UN medium-variant projection: ~10.4B by 2100
-- Key driver: fertility decline (next slide topic?)
+- Key driver: fertility decline (topic 2 slides ahead)
 - The post-2024 portion is a projection, not observed data
 - Sigmoid = logistic growth curve, common in biology, epidemiology, technology adoption
+:::
+
+##
+
+![](images/ehrlich_view_from_1968.png){fig-align="center" height="390px"}
+
+::: {.callout-note appearance="minimal"}
+Suppose the year is 1968. World population took more than a century to grow from 1 billion to 2 billion, then 33 years to reach 3 billion by 1960, and 8 years to pass 3.5 billion by 1968. What would you predict global population to be in 1998? 2028? A pop science book, *Population Bomb* by Ehrlich (1968), forecast mass starvation, since population was increasing exponentially but food production was increasing linearly. Why was Ehrlich's forecast so far from correct?
+:::
+
+::: {.source-url}
+[Ehrlich 1970 TV interview](https://www.youtube.com/watch?v=YZWiRaIkXxg&t=190s){target="_blank"}
+:::
+
+![](images/popbomb.jpg){.absolute top="100" right="20" height="270px"}
+
+::: notes
 - Ehrlich assumed that exponential growth would continue indefinitely, a faulty assumption
 - Ehrlich failed to appreciate the effects of how declining child mortality, improving contraception and family planning would affect future mortality, even though the signs were there in the data
+:::
+
+##
+
+![](images/ehrlich_why_fertility_yields.png){fig-align="center" height="380px"}
+
+::: {.callout-note appearance="minimal"}
+Family planning methods improved dramatically, and agricultural yields increased dramatically, so the mass starvation did not come to pass. What other factors might have contributed to the changes in the population curve?
+:::
+
+::: {.source-url}
+[Our World in Data: fertility](https://ourworldindata.org/grapher/children-born-per-woman){target="_blank"} | [Our World in Data: cereal yields](https://ourworldindata.org/grapher/cereal-yield){target="_blank"} | [Mann (2018)](https://www.smithsonianmag.com/innovation/book-incited-worldwide-fear-overpopulation-180967499/){target="_blank"}
+:::
+
+::: notes
 :::
 
 ##
@@ -171,37 +242,69 @@ Google searches for DraftKings, FanDuel during an NFL Game, 9-10 P.M. EST. Comme
 
 ## SDPD Crime Reports Near UCSD
 
-![](images/ucsd_crime_2012.png){fig-align="center" height="400px"}
+![](images/ucsd_crime_2025.png){fig-align="center" height="400px"}
 
 ::: {.callout-note appearance="minimal"}
-This map graphs one year of San Diego Police Department police reports. When is data zero vs. missing? Provenance is key. What kind of decisions could this inform?
+This map graphs one year of San Diego Police Department police reports, by type and location.<br>What do you notice?
 :::
 
 ::: {.source-url}
-[Hansen](http://bar.rady.ucsd.edu/maps.html){target="_blank"}
+[Hansen](http://bar.rady.ucsd.edu/maps.html){target="_blank"} | [San Diego Open Data (2025)](https://data.sandiego.gov/datasets/police-nibrs/){target="_blank"}
 :::
 
 ::: notes
-- This map shows SDPD data on crimes reported near UCSD's main campus in 2012
+- This map shows SDPD data on crimes reported near UCSD's main campus in 2025
 - Note: On-campus crimes were reported to UCSD's campus police rather than SDPD. Campus tends to be safe but I'm not sure it's this safe
 - Still, something like this might help you decide where to live, or what to worry about
 - Professor Hansen teaches in the MSBA program and maintains an online tutorial to do a bunch of cool analytics stuff
-- Updating this with 2022 data would be a good challenge if you have free time
+- The map was rebuilt with 2025 data by scripts/make_ucsd_crime_map.R. Updating it each year would be a good challenge if you have free time
+:::
+
+## SDPD Crime Reports Near UCSD
+
+![](images/ucsd_crime_2025_campus.png){fig-align="center" height="400px"}
+
+::: {.callout-note appearance="minimal"}
+When is data zero vs. missing? Provenance is key. Is campus really that safe?
+:::
+
+::: {.source-url}
+[San Diego Open Data (2025)](https://data.sandiego.gov/datasets/police-nibrs/){target="_blank"}
+:::
+
+::: notes
+:::
+
+## SDPD and UCSD PD Crime Reports Near UCSD
+
+![](images/ucsd_crime_2025_campus_ucsdpd.png){fig-align="center" height="400px"}
+
+::: {.callout-note appearance="minimal"}
+How do our conclusions change after we add UCSD PD data to the map?
+:::
+
+::: {.source-url}
+[San Diego Open Data (2025)](https://data.sandiego.gov/datasets/police-nibrs/){target="_blank"} | [UC San Diego Police (2026)](https://www.police.ucsd.edu/docs/reports/callsandarrests/Calls_and_Arrests.asp){target="_blank"}
+:::
+
+::: notes
 :::
 
 ## Data *Provenance* {.smaller}
 
+::: {style="font-size: 1.1em;"}
 - Describes people, entities, and activities involved in producing, compiling, transforming & sharing data
     - Crucial in determining quality, reliability, trustworthiness
     - Verifiability requires source data & cleaning scripts
     - Investigating provenance requires and deepens domain expertise
     - Typically turns up unexpected information
 - When can you trust provenance information?
-    - Usually, provenance descriptions are imperfect. Best to treat provenance doc claims as hypotheses to be verified in the data
-    - Financial variables are most likely to be accurate due to auditing requirements
+    - Usually, provenance descriptions are imperfect. Best to treat provenance claims as hypotheses to be confirmed
+    - Financial variables are most likely to be accurate due to auditing reqs
     - Sometimes, provenance descriptions are marketing documents
+:::
 
-::: {.callout-note appearance="minimal"}
+::: {.callout-note appearance="minimal" style="font-size: 1.3em;"}
 A key principle in Business Analytics is GIGO: Garbage In, Garbage Out. Don't analyze noise.
 :::
 
@@ -209,26 +312,50 @@ A key principle in Business Analytics is GIGO: Garbage In, Garbage Out. Don't an
 [Jungco (2025)](https://technologyadvice.com/blog/business-intelligence/data-provenance/){target="_blank"}
 :::
 
+::: notes
+:::
+
+## Why does the polar bear cub ask about his family? {.stretch-break}
+
+![](images/stretch_break/polar_bears.jpg){fig-align="center" height="340px"}
+
+::: {.callout-note appearance="minimal"}
+The cub asks his mother, "Am I really a polar bear?" "Of course. I am a polar bear, your father is a polar bear, and so were your grandparents. Why do you ask?" "Because I am freezing."
+:::
+
+::: {.break-corner}
+```{=html}
+<svg class="sbc" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 230" width="180" height="207" role="img" aria-label="A cartoon polar bear stretching"><defs><clipPath id="d1ab"><ellipse cx="100.0" cy="153.0" rx="37.0" ry="45.0" fill="#000"/></clipPath><clipPath id="d1ah"><ellipse cx="100.0" cy="80.0" rx="38.0" ry="34.0" fill="#000"/></clipPath></defs><ellipse cx="100" cy="213" rx="48" ry="6" fill="#000" opacity="0.12"/><g class="sbc-fig"><ellipse cx="135.0" cy="180.0" rx="9.0" ry="8.0" fill="#f5f0e1" stroke="#6b6258" stroke-width="2.6"/><ellipse cx="82.0" cy="205.0" rx="15.0" ry="8.5" fill="#f5f0e1" stroke="#6b6258" stroke-width="2.6"/><ellipse cx="118.0" cy="205.0" rx="15.0" ry="8.5" fill="#f5f0e1" stroke="#6b6258" stroke-width="2.6"/><ellipse cx="100.0" cy="153.0" rx="37.0" ry="45.0" fill="#f5f0e1" stroke="#6b6258" stroke-width="2.6"/><ellipse cx="100.0" cy="160.0" rx="23.3" ry="31.5" fill="#fffdf6" clip-path="url(#d1ab)"/><g class="sbc-armL" style="transform-origin: 69px 128px"><rect x="61.5" y="123" width="15" height="54" rx="7.5" fill="#f5f0e1" stroke="#6b6258" stroke-width="2.6"/></g><g class="sbc-armR" style="transform-origin: 131px 128px"><rect x="123.5" y="123" width="15" height="54" rx="7.5" fill="#f5f0e1" stroke="#6b6258" stroke-width="2.6"/></g><circle cx="72" cy="56" r="9" fill="#f5f0e1" stroke="#6b6258" stroke-width="2.6"/><circle cx="72" cy="57" r="5.0" fill="#d9d2c4"/><circle cx="128" cy="56" r="9" fill="#f5f0e1" stroke="#6b6258" stroke-width="2.6"/><circle cx="128" cy="57" r="5.0" fill="#d9d2c4"/><ellipse cx="100.0" cy="80.0" rx="38.0" ry="34.0" fill="#f5f0e1" stroke="#6b6258" stroke-width="2.6"/><ellipse cx="100.0" cy="92.0" rx="15.0" ry="11.0" fill="#f0eadc"/><circle cx="75" cy="89" r="5.5" fill="#f4a6a0" opacity="0.55"/><circle cx="125" cy="89" r="5.5" fill="#f4a6a0" opacity="0.55"/><g class="sbc-open"><circle cx="86" cy="78" r="4.4" fill="#221a1a"/><circle cx="84.6" cy="76.4" r="1.5" fill="#ffffff"/><circle cx="114" cy="78" r="4.4" fill="#221a1a"/><circle cx="112.6" cy="76.4" r="1.5" fill="#ffffff"/></g><g class="sbc-shut"><path d="M 80.5 79.5 Q 86 72.5 91.5 79.5" fill="none" stroke="#6b6258" stroke-width="2.6" stroke-linecap="round"/><path d="M 108.5 79.5 Q 114 72.5 119.5 79.5" fill="none" stroke="#6b6258" stroke-width="2.6" stroke-linecap="round"/></g><path class="sbc-smile" d="M 94.5 95.38 Q 97.3 99.38 100 95.38 Q 102.7 99.38 105.5 95.38" fill="none" stroke="#6b6258" stroke-width="2" stroke-linecap="round"/><g class="sbc-yawn"><ellipse cx="100.0" cy="99.4" rx="5.0" ry="6.0" fill="#6a2433" stroke="#6b6258" stroke-width="1.6"/><ellipse cx="100.0" cy="102.4" rx="3.0" ry="2.4" fill="#f08a9b"/></g><ellipse cx="100.0" cy="87.4" rx="6.5" ry="4.7" fill="#1f1a18"/></g></svg>
+```
+[Stretch break 1:00]{.break-timer}
+:::
+
+::: notes
+:::
+
 ## {style="padding-top: 0; margin-top: -20px;"}
 
 :::: {.columns style="margin-top: -10px; gap: 0px;"}
 
 ::: {.column style="width: 50%; line-height: 0;"}
-![](images/merrill-number goes up.png){fig-align="center" height="243px" style="margin: 0 0 3px 0;"}
+![](images/merrill-number goes up.png){fig-align="center" height="205px" style="margin: 0 0 3px 0;"}
 
-![](images/merrill-lines diverge.png){fig-align="center" height="243px" style="margin: 3px 0 0 0;"}
+![](images/merrill-lines diverge.png){fig-align="center" height="205px" style="margin: 3px 0 0 0;"}
 :::
 
 ::: {.column style="width: 50%; line-height: 0;"}
-![](images/merrill-number goes updown when something happened.png){fig-align="center" height="243px" style="margin: 0 0 3px 0;"}
+![](images/merrill_event_ecommerce.png){fig-align="center" height="205px" style="margin: 0 0 3px 0;"}
 
-![](images/merrill-bimodal.png){fig-align="center" height="243px" style="margin: 3px 0 0 0;"}
+![](images/merrill-bimodal.png){fig-align="center" height="205px" style="margin: 3px 0 0 0;"}
 :::
 
 ::::
 
 ::: {.callout-note appearance="minimal" style="font-size: 0.85em; margin-top: 3px;"}
 "Graphics journalists urge that each chart should make exactly one point – and it should be obvious how to read it. Often charts say (1) number goes up/down recently, (2) number goes up/down when some event occurred, (3) one set of lines diverges from another set of lines (or, one line is an outlier compared to the rest), (4) the distribution is bimodal." --Jeremy Merrill, WaPo. "Scientific charts are often the opposite of this -- they have four variables, six symbols and are explained two pages away."
+:::
+
+::: notes
 :::
 
 ##
@@ -317,7 +444,6 @@ This is why we shouldn't just use regression to summarize data. What does each p
 # Customer Analytics
 
 ::: notes
-- Bring name tents & sharpies on day 1
 :::
 
 ## Customer {.smaller}
@@ -325,11 +451,14 @@ This is why we shouldn't just use regression to summarize data. What does each p
 :::: {.columns}
 
 ::: {.column width="65%"}
+
+::: {style="font-size: 1.18em;"}
 - Receives good or service in exchange for payment (money, time, attention)
 - Has agency: Can say "no"
 - "The purpose of business is to create and keep a customer."<br />-Drucker
 - "There is only one boss. The customer. And he can fire everybody in the company from the chairman on down, simply by spending his money somewhere else." -Walton
 - "In the long term, there's never any misalignment between customer interests and shareholder interests." -Bezos
+:::
 
 ::: {.callout-note appearance="minimal"}
 *related* Consumer, Client
@@ -345,7 +474,7 @@ This is why we shouldn't just use regression to summarize data. What does each p
 ::: notes
 - The image is a dall-e2 drawing of 'happy customer with a shopping cart'
 - Client: Requires a service that is personally customized to their individual needs, possibly including the act of discovering their individual needs; often implies a longer term relationship or some type of fiduciary duty; trust is especially important.
-- Consumer: the one who uses the good or service; eg mom is customer but baby is consumer I kind of like the Serif theme.
+- Consumer: the one who uses the good or service; eg mom is customer but baby is consumer
 :::
 
 ## Analytics
@@ -354,7 +483,7 @@ This is why we shouldn't just use regression to summarize data. What does each p
 
 ::: {.column width="65%"}
 - Using data to improve decisions
-- Popularized by Charles Taylor in 1910s
+- Popularized by Frederick Taylor in 1910s
 - Further popularized by *Moneyball* (2011)
 - From less to more sophisticated: Measurement, Heuristics, Graphics, Models, Predictions, Automation, Optimization, Personalization, ...
 - Can be deceptively difficult
@@ -375,27 +504,20 @@ This is why we shouldn't just use regression to summarize data. What does each p
 - I worked with a $50b CPG firm between 2015-2018 which spent $1b+ on coupons but had never previously measured returns on that spending. Managers involved called the effort 'Project Moneyball'
 :::
 
-## First Law of Customer Analytics
+## Laws of Customer Analytics
 
 - No Customers, No Business
-- No Customers -\> <br>No Revenue -\> <br>No Profit -\> <br>No Business <br>*QED*
-
-::: {.callout-note appearance="minimal"}
-Which owners or employees in the business can afford to ignore customers?
-:::
-
-## Second Law of Customer Analytics {.smaller}
-
 - More Customers, More Profits
-- More Customers -\> <br>More Revenue -\> <br>More Profit <br>*QED*
-    - These are empirical tendencies, not logical necessities
+    - This is an empirical tendency, not a logical necessity
     - Individual customers can be unprofitable if (price-cost)<0
 - Marketing Objective: Maximize Long-term Profits
     - Long-term focus mostly aligns our interest with customers;<br>Sidesteps or reduces most ethical dilemmas
-    - Long-term focus seems to first attract customers, then retain and develop them
 
 ::: {.callout-note appearance="minimal"}
-Marketing has a marketing problem. Most people confuse marketing with ads; sales; or bullshit ("persuasive speech without regard for the truth"). This is because real marketing decisions are made at the top of the org, and short-term incentives often lead marketers into unethical choices.
+Marketing has a marketing problem. Most people confuse marketing with ads; sales; or bullshit ("persuasive speech without regard for the truth"). This is because real marketing decisions are made at the top of the org, short-term incentives often lead marketers into unethical choices, and most people do not have the skill level needed to recognize great marketing.
+:::
+
+::: notes
 :::
 
 ## Example of Great Marketing: Netflix {.smaller}
@@ -412,25 +534,12 @@ Marketing has a marketing problem. Most people confuse marketing with ads; sales
     - Net profit margin about 24% in a competitive category
 
 ::: {.callout-note appearance="minimal"}
-Strategic consistency reduces customer risk. Other EDLP (vs High-Low) businesses: Costco, Trader Joes, Walmart. Common tension between short-term management and long-term strategies.
+Strategic consistency reduces customer risk. Other EDLP (vs High-Low) businesses: Costco, Trader Joe's, Walmart. Common tension between short-term management and long-term strategies.
 :::
 
-## How can we use customer data?
-
-- Businesses have 4, and only 4, ways to make money:<br>Acquire, develop, retain and "fire" customers
-    - This is called Customer Relationship Management (CRM): week 8
-- Marketing mix ("4 P's"): Improve product offerings, prices, promotion, distribution. Tactics we use to attract, develop, retain and fire customers
-- Incorporate customer heterogeneity for targeting, personalization, recommendations, product development...
-
-::: {.callout-note appearance="minimal"}
-Firing customers is typically indirect, such as withdrawing preferred products or declining to encourage further purchasing. Why is firing customers usually controversial?
-:::
+![](images/Netflix_Logo.png){.absolute top="5" right="20" height="50px"}
 
 ::: notes
-- We'll go deeper into that first bullet in week 9; this is how smart firms think about customer data internally
-- That 2nd bullet reflects the outdated "4 Ps" thinking we talked about last week, but illustrates some available levers
-- Third bullet will be the focus of weeks 3 & 6
-- What are examples of privacy & security? (Ad fraud, financial fraud, ...)
 :::
 
 ## Example: Nielsen
@@ -445,54 +554,49 @@ Retail industry always adopts customer analytics frameworks early. Consumer pane
 
 ![](images/Nielsen_Logo.jpg){.absolute top="-10" right="20" height="80px"}
 
+::: notes
+:::
+
+## Example: GLP-1 drugs shock food demand
+
+- GLP-1 drugs such as Ozempic, Wegovy, Mounjaro and Zepbound suppress appetite
+- By mid-2024, about 1 in 6 US households reported at least 1 user, up from about 1 in 9 in late 2023
+- Food companies had to decide fast whether to do nothing, shrink portions, reformulate or launch new products
+
+::: {.callout-note appearance="minimal"}
+Before betting a product line on GLP-1 users, you would want to know which categories lose, which gain, and how large the changes are. Where would those data come from?
+:::
+
+::: {.source-url}
+[Hristakeva et al. (2026)](https://drive.google.com/file/d/1twB11QEci2p6rB4umKyoWGCz-D_N7GeA/view?usp=drive_link){target="_blank"}
+:::
+
+::: notes
+:::
+
 ##
 
 :::: {.columns}
 
 ::: {.column width="60%"}
-![](images/goya1.png){fig-align="center" height="600px"}
+![](images/glp1_fig4_category_spending.png){fig-align="center" height="580px"}
 :::
 
 ::: {.column width="40%"}
 ::: {.callout-note appearance="minimal"}
-On July 9, 2020, the CEO of Goya praised President Trump during a White House meeting, generating calls for a consumer boycott.
+Within 6 months, households with a GLP-1 user cut grocery spending about 5% and savory snacks about 10%, compared to similar households without a user.
+
+Without customer data, we would be shooting in the dark. Which categories lost the most spending?
 :::
 :::
 
 ::::
 
 ::: {.source-url}
-[Liaukonyte, Tuchman & Zhu (2022)](https://pubsonline.informs.org/doi/pdf/10.1287/mksc.2022.1386){target="_blank"}
+[Hristakeva et al. (2026)](https://drive.google.com/file/d/1twB11QEci2p6rB4umKyoWGCz-D_N7GeA/view?usp=drive_link){target="_blank"}
 :::
 
 ::: notes
-- "On July 9, 2020, the CEO of Goya, a national Latin foods brand with an estimated \$2 billion in annual global sales, praised President Donald Trump during a White House meeting."
-- Source: Liaukonyte, Tuchman & Zhu (2022)
-:::
-
-##
-
-:::: {.columns}
-
-::: {.column width="60%"}
-![](images/goya2.png){fig-align="center" height="600px"}
-:::
-
-::: {.column width="40%"}
-::: {.callout-note appearance="minimal"}
-Despite calls for a boycott, total sales rose, mostly because Republican areas started buying Goya. Without customer data, we would be shooting in the dark.
-:::
-:::
-
-::::
-
-::: {.source-url}
-[Liaukonyte, Tuchman & Zhu (2022)](https://pubsonline.informs.org/doi/pdf/10.1287/mksc.2022.1386){target="_blank"}
-:::
-
-::: notes
-- Despite the calls for boycott, total sales rose, mostly because Republican areas started buying Goya
-- Without customer data, we would be shooting in the dark in trying to figure out how social media polarization affected brand sales
 :::
 
 ##
@@ -501,6 +605,9 @@ Despite calls for a boycott, total sales rose, mostly because Republican areas s
 
 ::: {.callout-note appearance="minimal"}
 Descriptive (what happened), diagnostic (why), predictive (what will happen), and prescriptive (what should we do). Which type is hardest?
+:::
+
+::: notes
 :::
 
 ##
@@ -525,7 +632,7 @@ These bubbles represent analytics techniques used to address customer funnel-rel
 :::
 
 ::: {.source-url}
-[*Conversion Rate Optimization Report*](https://drive.google.com/file/d/1CODf7SpBS_-19jmR_mDCOaQRf3V24uaw/view?usp=sharing){target="_blank"}
+[*Conversion Rate Optimization Report*](https://drive.google.com/file/d/1fZEGiCFbvLpU14JdMoeNqyPSRPfqnkF2/view?usp=sharing){target="_blank"}
 :::
 
 ::: notes
@@ -578,28 +685,33 @@ These are questions you can ask in job interviews.
 Analytics works best when leadership creates an environment that enables analytics investments and rewards disciplined decisionmaking, with retrospective decision evaluations and continuous-learning feedback loops. How have you seen analytics used in practice?
 :::
 
-## Analytics truisms
+::: notes
+:::
 
-- Analytics matters more in B2C than B2B (why?)
-- Selection effects are usually large
-    - treatment effects are usually small
-    - Key exceptions: Price or "free" giveaways
-- Agencies lie about data sometimes
-- "If it's written in LaTeX, it's probably correct"
+## Why do sea otters float with their feet in the air? {.stretch-break}
+
+![](images/stretch_break/otter_paws_up_preview.jpg){fig-align="center" height="340px"}
+
+::: {.callout-note appearance="minimal"}
+To trip low-flying birds.
+:::
+
+::: {.break-corner}
+```{=html}
+<svg class="sbc" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 230" width="180" height="207" role="img" aria-label="A cartoon sea otter stretching"><defs><clipPath id="d1bb"><ellipse cx="100.0" cy="153.0" rx="37.0" ry="45.0" fill="#000"/></clipPath><clipPath id="d1bh"><ellipse cx="100.0" cy="80.0" rx="38.0" ry="34.0" fill="#000"/></clipPath></defs><ellipse cx="100" cy="213" rx="48" ry="6" fill="#000" opacity="0.12"/><g class="sbc-fig"><path d="M 128 186 C 160 192 178 174 172 150 C 169 138 176 130 182 126" fill="none" stroke="#3a2e2a" stroke-width="20.2" stroke-linecap="round"/><path d="M 128 186 C 160 192 178 174 172 150 C 169 138 176 130 182 126" fill="none" stroke="#7b5b44" stroke-width="15" stroke-linecap="round"/><ellipse cx="82.0" cy="205.0" rx="15.0" ry="8.5" fill="#4e3a2c" stroke="#3a2e2a" stroke-width="2.6"/><ellipse cx="118.0" cy="205.0" rx="15.0" ry="8.5" fill="#4e3a2c" stroke="#3a2e2a" stroke-width="2.6"/><ellipse cx="100.0" cy="153.0" rx="37.0" ry="45.0" fill="#7b5b44" stroke="#3a2e2a" stroke-width="2.6"/><ellipse cx="100.0" cy="160.0" rx="23.3" ry="31.5" fill="#a08064" clip-path="url(#d1bb)"/><g class="sbc-armL" style="transform-origin: 69px 128px"><rect x="61.5" y="123" width="15" height="54" rx="7.5" fill="#7b5b44" stroke="#3a2e2a" stroke-width="2.6"/><circle cx="69" cy="169.5" r="7.5" fill="#4e3a2c" stroke="#3a2e2a" stroke-width="2.6"/></g><g class="sbc-armR" style="transform-origin: 131px 128px"><rect x="123.5" y="123" width="15" height="54" rx="7.5" fill="#7b5b44" stroke="#3a2e2a" stroke-width="2.6"/><circle cx="131" cy="169.5" r="7.5" fill="#4e3a2c" stroke="#3a2e2a" stroke-width="2.6"/></g><circle cx="68" cy="62" r="6.5" fill="#dcc7a6" stroke="#3a2e2a" stroke-width="2.6"/><circle cx="68" cy="63" r="3.6" fill="#7b5b44"/><circle cx="132" cy="62" r="6.5" fill="#dcc7a6" stroke="#3a2e2a" stroke-width="2.6"/><circle cx="132" cy="63" r="3.6" fill="#7b5b44"/><ellipse cx="100.0" cy="80.0" rx="38.0" ry="34.0" fill="#dcc7a6" stroke="#3a2e2a" stroke-width="2.6"/><ellipse cx="100.0" cy="92.0" rx="17.0" ry="11.0" fill="#f3e7cf"/><circle cx="75" cy="89" r="5.5" fill="#f4a6a0" opacity="0.55"/><circle cx="125" cy="89" r="5.5" fill="#f4a6a0" opacity="0.55"/><g class="sbc-open"><circle cx="86" cy="78" r="4.4" fill="#221a1a"/><circle cx="84.6" cy="76.4" r="1.5" fill="#ffffff"/><circle cx="114" cy="78" r="4.4" fill="#221a1a"/><circle cx="112.6" cy="76.4" r="1.5" fill="#ffffff"/></g><g class="sbc-shut"><path d="M 80.5 79.5 Q 86 72.5 91.5 79.5" fill="none" stroke="#3a2e2a" stroke-width="2.6" stroke-linecap="round"/><path d="M 108.5 79.5 Q 114 72.5 119.5 79.5" fill="none" stroke="#3a2e2a" stroke-width="2.6" stroke-linecap="round"/></g><path class="sbc-smile" d="M 94.5 95.38 Q 97.3 99.38 100 95.38 Q 102.7 99.38 105.5 95.38" fill="none" stroke="#3a2e2a" stroke-width="2" stroke-linecap="round"/><g class="sbc-yawn"><ellipse cx="100.0" cy="99.4" rx="5.0" ry="6.0" fill="#6a2433" stroke="#3a2e2a" stroke-width="1.6"/><ellipse cx="100.0" cy="102.4" rx="3.0" ry="2.4" fill="#f08a9b"/></g><ellipse cx="100.0" cy="87.4" rx="6.5" ry="4.7" fill="#2b1d17"/><line x1="85" y1="92" x2="68" y2="89" stroke="#3a2e2a" stroke-width="1.2" opacity="0.6" stroke-linecap="round"/><line x1="85" y1="92" x2="68" y2="95" stroke="#3a2e2a" stroke-width="1.2" opacity="0.6" stroke-linecap="round"/><line x1="115" y1="92" x2="132" y2="89" stroke="#3a2e2a" stroke-width="1.2" opacity="0.6" stroke-linecap="round"/><line x1="115" y1="92" x2="132" y2="95" stroke="#3a2e2a" stroke-width="1.2" opacity="0.6" stroke-linecap="round"/></g></svg>
+```
+[Stretch break 1:00]{.break-timer}
+:::
 
 ::: notes
-- Make sure nobody broke your code before you report huge anomalies
-- Always start with univariate descriptions and bivariate visualizations to test your understanding of the data
-- Beware outliers, especially in internet data; but understanding them can reveal a lot
-- Model-free evidence helps establish credibility before building models
-- Bayesian and Frequentist approaches usually offer similar insights, despite the cults
-- Simple models often perform similarly to complicated models in small and medium data
-- Given enough data, most flexible models should perform similarly
 :::
 
 # Vocab
 
 Common language facilitates communication
+
+::: notes
+:::
 
 ## Customer level
 
@@ -612,13 +724,16 @@ Common language facilitates communication
 In what markets does the customer often differ from the consumer? Known as "Choosing for others."
 :::
 
+::: notes
+:::
+
 ## Product level
 
 - Product/service/experience: Distinct offering that provides the core benefit
 - Features: Aspects of a product providing additional tangible or intangible benefits
-- Value proposition: Statement that describes utility( Core benefit + features - price )
+- Value proposition: Statement that describes product utility: Core benefit + features - price - other costs
 - Contribution margin: Price --- marginal cost
-- Competitor: Any paid or free alternative that addresses the core need. E.g., commute by bike, walk, bus, trolley, Uber, scooter, skateboard; work from home
+- Competitor: Any paid or free alternative that addresses the core need. E.g., commute by bike, walk, bus, trolley, Uber, scooter, skateboard; work from home or teleconference
 
 ::: notes
 - Uber and Zoom are competitors because workers need to show that they are working in order to be retained and promoted. You would miss that if you define markets in terms of products.
@@ -633,10 +748,6 @@ In what markets does the customer often differ from the consumer? Known as "Choo
 - Marketing: Practice of meeting customer needs profitably
     - Marketing: Business discipline that focuses most on customers
     - Ads & sales: Worthless without good value prop and positive margin
-
-::: {.callout-note appearance="minimal"}
-In what markets do Uber and Zoom compete?
-:::
 
 ::: {.source-url}
 [How to be good at marketing, by yours truly](https://www.youtube.com/watch?v=g_HPJ6KEQsM){target="_blank"} | [Frankfurt (2005)](https://archive.org/details/on-bullshit-by-harry-frankfurt){target="_blank"}
@@ -654,35 +765,46 @@ In what markets do Uber and Zoom compete?
 ![](images/yavorsky-traditional-framework.png){fig-align="center" height="350px"}
 
 ::: {.callout-note appearance="minimal"}
-You need to know these well if you interview for marketing roles. Generations of marketing professionals were educated and continue to think this way. Still relevant, but less central, thanks to customer data & analytics abundance. MGT 103 complements this course well by covering these topics in depth, but without the same deep focus on customer data.
+You need to know these well if you interview for marketing roles. Generations of marketing professionals were educated and continue to think this way. Still relevant, but less central, thanks to customer data & analytics abundance. MGT 103 complements this course well by covering these topics in depth, but without the same hands-on focus on customer data.
 :::
 
 ::: {.source-url}
 [Griffin & Co](https://griffinandco.marketing/blog/2018/10/25/the-5cs-of-marketing){target="_blank"} | [Coursera](https://www.coursera.org/articles/4-ps-of-marketing){target="_blank"} | [Wikipedia](https://en.wikipedia.org/wiki/Marketing){target="_blank"}
 :::
 
+::: notes
+:::
+
 ##
 
-![](images/mgt100alum.png){fig-align="center" height="500px"}
-
-## MGT 100 Principles {.smaller}
-
-- Survey the field broadly, pointers for deeper learning. [Why R?](https://www.datacamp.com/blog/top-15-data-scientist-skills){target="_blank"}
-- Piazza for all asynchronous interaction. No email or canvas messages
-    - Important for fairness, timeliness, contribution scores & instructional team collaboration
-- "When it comes to LLMs, skillful prompting leaves amateurs in the dust."
-
-![](images/three_fits.png){fig-align="center" height="280px"}
+![](images/mgt100alum.png){fig-align="center" height="440px"}
 
 ::: {.callout-note appearance="minimal"}
-Y axes indicate the human-expert task-completion time (in hours) that a frontier agent can complete with 50% reliability. Cox (2006) said "How [the] translation from subject-matter problem to statistical model is done is often the most critical part of an analysis." What is model mis-specification? How does this figure into the public conversation about future AI capabilities? Will AI become all-powerful or should you study and build skills?
+A Spring 2025 student wrote this soon after graduating, from a job building demand curves at a food producer. Which of these habits will you adopt?
 :::
 
-::: {.source-url}
-[gjm (2025)](https://www.lesswrong.com/posts/ZEuDH2W3XdRaTwpjD/hyperbolic-model-fits-metr-capabilities-estimate-worse-than){target="_blank"}
+::: notes
 :::
 
-## How I use and don't use LLMs (Apr. 2026) {.smaller}
+## Repeatable routine for content weeks
+
+1. Read the week's reading
+2. Watch the video, with the slides open
+3. Write notes by hand, photograph them, and submit on Canvas
+4. Engage on Piazza: ask, answer or upvote
+5. Run the week's R script, 1 line at a time to understand
+6. Code: extend the script in the coding competition on Canvas
+
+Classes will focus on tutoring. Attendance is purely optional. We will spend time on upvoted Piazza questions first, then collect questions from the room, like a tutoring session.
+
+::: {.callout-note appearance="minimal"}
+The [github site](https://kennethcwilbur.github.io/mgt100/){target="_blank"} lists every step in every relevant week to make things easier.
+:::
+
+::: notes
+:::
+
+## How I use and don't use LLMs (Jan. 2027) {.smaller}
 
 :::: {.columns}
 
@@ -692,12 +814,11 @@ Y axes indicate the human-expert task-completion time (in hours) that a frontier
     - Read challenging material
     - Ideate or scope projects
     - Decide how to code what I want
-    - Verify code does what I asked
     - Write first drafts of anything I care about<br>("Writing is thinking")
 :::
 
 ::: {.column width="50%"}
-- I use Claude Code daily with `/effort max` to
+- I use Claude and Codex daily with `/effort max` to
     - Suggest code plans and write code
     - Check code output vs. prompts before I check it myself
     - Troubleshoot and debug errors
@@ -714,96 +835,109 @@ Y axes indicate the human-expert task-completion time (in hours) that a frontier
 My use/non-use cases reflect my role as an academic researcher and educator. Your optimal use/non-use cases are likely to differ. Where has LLM use helped in your education? Has it ever limited your education? How can it help in MGT 100?
 :::
 
+::: notes
+:::
+
 ##
 
 ![](images/intermission.jpg){fig-align="center" height="400px"}
 
 ::: {.callout-note appearance="minimal"}
-Please write down your intentions for this class on Canvas. How will you measure your effort? Please don't say grades alone; grades are outcomes, not inputs. Measurement is central in analytics; you cannot manage what you do not measure.
+Please write down your intentions for this class in this week's handwritten notes. How will you measure your effort? Please don't say grades alone; grades are outcomes, not inputs. Enter a metric that you can control directly.
 :::
 
-## Coding & Script
+::: notes
+:::
 
-:::: {.columns}
+## Using an LLM to learn R
 
-::: {.column width="75%"}
-- Conjecture: <br>(debugging difficulty) is exponential in (lines of code)
-- We can code fast or slow. "Go slow to go fast"
-- Pipe: y \<- f(g(x)) is the same as y \<- x \|\> g \|\> f
-    - Old pipe was %\>% ; remains widely used
+::: {style="font-size: 0.75em;"}
+- Give context: "I am learning R. Here is the whole script and a description of the data."
+- Ask for explanations: "Explain what line 43 does."
+- Ask about errors: "Here is the error message. What does it mean?"
+- Ask for critique: "I wrote this chart code. What would an expert change, and why?"
+- Ask for practice: "Quiz me on `group_by` and `summarize` with 3 short questions."
+- Run generated code 1 line at a time, and check each result against what you expected
+- New to R, or rusty? A free course takes about 5 hours
+    - [R for Data Science (2e)](https://r4ds.hadley.nz/){target="_blank"}, chapters [1](https://r4ds.hadley.nz/data-visualize.html){target="_blank"}, [2](https://r4ds.hadley.nz/workflow-basics.html){target="_blank"}, [3](https://r4ds.hadley.nz/data-transform.html){target="_blank"}, [4](https://r4ds.hadley.nz/workflow-style.html){target="_blank"} and the start of [7](https://r4ds.hadley.nz/data-import.html){target="_blank"}
+:::
 
 ::: {.callout-note appearance="minimal"}
-Bad habit: Write the whole script, run it, see where it breaks. Good habit: test each chunk before writing the next one.
-:::
-:::
-
-::: {.column width="25%"}
-![](images/turtoise.jpg){fig-align="center" height="180px"}
+Generative AI is allowed and encouraged on coding competitions and coding exercises. However, quizzes test your conceptual understanding of code without AI access. Hence, you should make sure you fully understand class scripts and competition code.
 :::
 
-::::
+::: {.source-url}
+[Shen & Tamkin (2026)](https://arxiv.org/abs/2601.20245){target="_blank"} | [Çetinkaya-Rundel (2025)](https://www.tidyverse.org/blog/2025/04/learn-tidyverse-ai/){target="_blank"}
+:::
 
-## Today's script
-
-- Data Import/export
-- Data manipulation, summarization
-- 5 verbs: Summarize, select, filter, arrange, mutate, group_by
-- Univariate statistics
-- Univariate plots
-- Bivariate statistics
-- Bivariate plots
-
-![](images/scroll.jpg){.absolute bottom="20" right="20" height="100px"}
+::: notes
+:::
 
 # Wrapping up
+
+::: notes
+:::
 
 ## Week 1 Competition {.smaller}
 
 ::: {style="font-size: 0.7em;"}
-| Week (relative to endorsement) | Region | Goya sales |
-|:-----:|:------:|:-----:|
-| -4 | Right-leaning | 87 |
-| -3 | Right-leaning | 85 |
-| -2 | Right-leaning | 87 |
-| -1 | Right-leaning | 90 |
-| 0 | Right-leaning | 140 |
-| 1 | Right-leaning | 133 |
-| 2 | Right-leaning | 110 |
-| 3 | Right-leaning | 95 |
-| -4 | Left-leaning | 158 |
-| -3 | Left-leaning | 159 |
-| -2 | Left-leaning | 158 |
-| -1 | Left-leaning | 159 |
-| 0 | Left-leaning | 176 |
-| 1 | Left-leaning | 170 |
-| 2 | Left-leaning | 162 |
-| 3 | Left-leaning | 158 |
+| Quarter | Airline | Domestic passengers (millions) | Change from a year earlier |
+|:-----:|:------:|:-----:|:-----:|
+| 2024 Q3 | Southwest | 43.7 | +0.4% |
+| 2024 Q4 | Southwest | 41.7 | -4.9% |
+| 2025 Q1 | Southwest | 36.1 | -9.1% |
+| 2025 Q2 | Southwest | 43.2 | -6.1% |
+| 2025 Q3 | Southwest | 42.9 | -1.9% |
+| 2025 Q4 | Southwest | 42.2 | +1.2% |
+| 2026 Q1 | Southwest | 36.4 | +0.8% |
+| 2026 Q2 | Southwest | 43.4 | +0.4% |
+| 2024 Q3 | Other US airlines | 177.9 | +4.5% |
+| 2024 Q4 | Other US airlines | 171.2 | +3.4% |
+| 2025 Q1 | Other US airlines | 154.8 | +0.3% |
+| 2025 Q2 | Other US airlines | 177.0 | -0.4% |
+| 2025 Q3 | Other US airlines | 177.9 | +0.0% |
+| 2025 Q4 | Other US airlines | 167.4 | -2.2% |
+| 2026 Q1 | Other US airlines | 155.2 | +0.3% |
+| 2026 Q2 | Other US airlines | 175.7 | -0.7% |
 :::
 
 ::: {.callout-note appearance="minimal"}
-Visualize Goya's weekly average sales in right- and left-leaning regions pre/post a major endorsement.<br>Data: `goyadata <- readRDS(url("https://raw.githubusercontent.com/kennethcwilbur/mgt100/main/data/goya_sales.rds"))`
+Southwest ended "bags fly free" for flights booked on or after May 28, 2025. Visualize monthly domestic passengers on Southwest and on other US airlines before and after that date. The table shows quarterly totals of the monthly file.<br>Data: `swdata <- read_csv("https://raw.githubusercontent.com/kennethcwilbur/mgt100/main/data/southwest_passengers.csv")`
 
-Your visualization should make a clear point and be very easy to understand. Submit your R script and visualization on Canvas.
+Your visualization should make a clear point and be very easy to understand. Submit your R script and visualization on Canvas.<br>Submit 1 .R file and 1 .png file.
+:::
+
+::: {.source-url}
+[Bureau of Transportation Statistics (2026)](https://www.transtats.bts.gov/Data_Elements.aspx?Data=1){target="_blank"} | [Southwest Airlines (2025)](https://investors.southwest.com/news-events/press-releases/detail/1864/southwest-airlines-outlines-changes-to-drive-revenue-growth-and-reward-its-most-loyal-customers){target="_blank"}
 :::
 
 ![](images/competition.png){.absolute bottom="20" right="20" height="120px"}
 
+::: notes
+:::
+
 ## Recap
 
 - Customer analytics : <br>Using customer data to improve decisions
-- Data Viz is the first step in customer analytics
+- Data Viz is the most important step in customer analytics
 - Marketing : Meeting customer needs profitably
 - Analytics types: <br>Descriptive, Diagnostic, Predictive, Prescriptive
-- Summarize, select, filter, arrange, mutate, group_by
 
 ![](images/recap.png){.absolute bottom="20" right="20" height="100px"}
+
+::: notes
+:::
 
 ## Going further
 
 - [Data-enabled storytelling (Wilke 2019)](https://clauswilke.com/dataviz/telling-a-story.html){target="_blank"}
-- [GGplot2 YT video](https://www.youtube.com/watch?v=HPJn1CMvtmI){target="_blank"}
+- [ggplot2 YT video](https://www.youtube.com/watch?v=HPJn1CMvtmI){target="_blank"}
+- [r/dataisbeautiful](https://www.reddit.com/r/dataisbeautiful/){target="_blank"}: new charts every day, with critiques in the comments
 - [Elegant Graphics for Data Analysis (3e)](https://ggplot2-book.org/){target="_blank"}
 - [Big Book of R](https://www.bigbookofr.com/){target="_blank"}: Lovingly curated, well organized, free resource directory for nearly any R problem
 - [A Layered Grammar of Graphics (Wickham 2007)](https://drive.google.com/file/d/1tCpTd3kaodD4FPgUF5dUjol1RhuZUXao/view?usp=drive_link){target="_blank"}
 
 ![](images/takingoff.png){.absolute bottom="20" right="20" height="100px"}
+
+::: notes
+:::

@@ -6,11 +6,10 @@
 <script src="mgt100-01_files/libs/quarto-html/tippy.umd.min.js"></script>
 <link href="mgt100-01_files/libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="mgt100-01_files/libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="mgt100-01_files/libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.8.25">
+<link href="mgt100-01_files/libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.8.26">
 
   <meta name="author" content="Kenneth C. Wilbur">
-  <meta name="author" content="Daniel Yavorsky">
   <title>Visualization, Intro</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -134,27 +133,107 @@
 
     gtag('config', 'G-MVJF5Z0C5J');
   </script>
+  <style>
+    /* Theme song video on the title slide. It floats to the right of the title and author,
+       and the "This version" line runs across the page below it. */
+    .reveal #title-slide .opener-video {
+      position: relative;
+      float: right;
+      box-sizing: border-box;
+      width: 562px;
+      height: 317px;
+      margin: 0 0 20px 30px;
+      border: 1px solid #c8c8c8;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .reveal #title-slide .date {
+      clear: both;
+    }
+    .reveal #title-slide .opener-video video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      max-height: none;
+      margin: 0;
+    }
+    .reveal #title-slide .opener-video button {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0 0 8px 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      font-family: inherit;
+    }
+    .reveal #title-slide .opener-video .opener-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 17px 5px 14px;
+      border-radius: 999px;
+      background: #107895;
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 500;
+      line-height: 1.25;
+    }
+    .reveal #title-slide .opener-video button:hover .opener-pill {
+      background: #0b5c73;
+    }
+  </style>
   <script>
-    // Inject audio player into title slide after page loads
+    // Put the theme song video on the title slide after the page loads.
+    // The button covers the still picture, so 1 click anywhere on it plays the video with sound.
     document.addEventListener('DOMContentLoaded', function() {
       var titleSlide = document.getElementById('title-slide');
       if (titleSlide) {
-        var audio = document.createElement('audio');
-        audio.controls = true;
-        audio.src = 'https://kennethcwilbur.github.io/mgt100/mgt100_theme_song.mp3';
-        audio.style.marginTop = '0.5em';
-        titleSlide.appendChild(audio);
-        var link = document.createElement('a');
-        link.href = 'https://kennethcwilbur.github.io/mgt100/mgt100_theme_song.mp3';
-        link.download = 'mgt100_theme_song.mp3';
-        link.textContent = '[download theme song]';
-        link.style.fontSize = '0.3em';
-        link.style.display = 'block';
-        link.style.marginTop = '0.2em';
-        titleSlide.appendChild(link);
+        var box = document.createElement('div');
+        box.className = 'opener-video';
+        var video = document.createElement('video');
+        video.src = 'mgt100_opener.mp4';
+        video.poster = 'images/mgt100_opener_poster.png';
+        video.preload = 'metadata';
+        video.playsInline = true;
+        var button = document.createElement('button');
+        button.type = 'button';
+        button.setAttribute('aria-label', 'Play the MGT 100 theme song video');
+        button.innerHTML = '<span class="opener-pill"><svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0 L12 7 L0 14 Z" fill="#ffffff"/></svg><span class="opener-label">Play</span></span>';
+        // The label shows the length of the video, read from the file itself.
+        video.addEventListener('loadedmetadata', function() {
+          var seconds = Math.round(video.duration);
+          var label = 'Play ' + Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
+          button.querySelector('.opener-label').textContent = label;
+        });
+        button.addEventListener('click', function() {
+          button.style.display = 'none';
+          video.controls = true;
+          video.play();
+        });
+        // When the video ends, show the still picture and the button again.
+        video.addEventListener('ended', function() {
+          video.controls = false;
+          video.load();
+          button.style.display = '';
+        });
+        box.appendChild(video);
+        box.appendChild(button);
+        titleSlide.insertBefore(box, titleSlide.firstChild);
       }
     });
   </script>
+  <style>
+    .reveal .slides section .callout.callout-note { margin-left: 30px; }
+  </style>
 </head>
 <body class="quarto-light">
 <script src="mathjax-config.js"></script>
@@ -177,20 +256,9 @@
             University of California, San Diego
           </p>
     </div>
-<div class="quarto-title-author">
-<div class="quarto-title-author-name">
-<a href="https://www.linkedin.com/in/dyavorsky/" target="_blank">Daniel Yavorsky</a> 
-</div>
-        <p class="quarto-title-affiliation">
-            SVP-Analytics
-          </p>
-        <p class="quarto-title-affiliation">
-            GBK Collective
-          </p>
-    </div>
 </div>
 
-  <p class="date">This version: May 2026 | License: CC BY 4.0 | We use javascript to track readership.<br>We welcome reuse with attribution. Please share widely.</p>
+  <p class="date">This version: 2027 | License: CC BY 4.0 | We welcome reuse with attribution. We use javascript to track readership.</p>
 </section>
 <section id="section" class="slide level2">
 <h2></h2>
@@ -202,10 +270,57 @@
 <div class="callout callout-note no-icon callout-style-simple">
 <div class="callout-body">
 <div class="callout-content">
-<p>Dog==Draymond || Dray || Click Clack || Major Jealous<br> Cat==Luka || Liquid || Hunter || Captain Kitty</p>
+<p>Dog&lt;-Draymond || Dray || Click Clack || Major Jealous<br> Cat&lt;-Luka || Liquid || Hunter || Captain Kitty</p>
 </div>
 </div>
 </div>
+<div class="source-url">
+<p><a href="https://kennethcwilbur.com" target="_blank">kennethcwilbur.com</a></p>
+</div>
+<aside class="notes">
+
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="where-we-are" class="slide level2">
+<h2>Where we are</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/timeline_wk01.png" class="quarto-figure quarto-figure-center" height="400"></p>
+</figure>
+</div>
+<div class="callout callout-note no-icon callout-style-simple">
+<div class="callout-body">
+<div class="callout-content">
+<p>We start with data visualization because this is the most important step in customer analytics.</p>
+</div>
+</div>
+</div>
+<div class="source-url">
+<p><a href="https://kennethcwilbur.github.io/mgt100/mgt100_syllabus.pdf" target="_blank">Class syllabus</a></p>
+</div>
+<aside class="notes">
+
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section>
 <section id="data-visualizations-viz" class="title-slide slide level1 center">
@@ -220,18 +335,31 @@
 <div class="source-url">
 <p><a href="https://archive.org/details/exploratorydataa0000tuke_7616" target="_blank">Tukey (1977)</a></p>
 </div>
+<aside class="notes">
+
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="data-viz-are-older-than-0" class="slide level2">
 <h2>Data Viz are older than 0</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="images/oldviz.png" class="quarto-figure quarto-figure-center" height="400"></p>
+<p><img data-src="images/oldviz_side_by_side.png" class="quarto-figure quarto-figure-center" height="320"></p>
 </figure>
 </div>
 <div class="callout callout-note no-icon callout-style-simple">
 <div class="callout-body">
 <div class="callout-content">
-<p>This ancient Mesopotamian clay tablet is estimated to be nearly 4,000 years old. Data visualization is older than English and older than zero. Are those blanks zeros or missing values?</p>
+<p>This ancient Mesopotamian clay tablet is estimated to be about 4,000 years old. Data visualization is older than English and older than zero. Are those blanks zeros or missing values?</p>
 </div>
 </div>
 </div>
@@ -270,7 +398,7 @@
 <div class="callout callout-note no-icon callout-style-simple">
 <div class="callout-body">
 <div class="callout-content">
-<p>This attempted translation shows what appears to be accounting for construction labor. Columns B and E look like duplicates, and A appears to sum B and F. Are those blanks zeros or missing data?</p>
+<p>This attempted translation shows what appears to be accounting for construction labor. Columns B and E look like duplicates, and A appears to sum B and F. So that implies the blanks are probably zeros.</p>
 </div>
 </div>
 </div>
@@ -337,19 +465,32 @@
 </section>
 <section id="viz-can-build-trust-understanding" class="slide level2">
 <h2>Viz can build trust, understanding</h2>
+<div class="columns">
+<div class="column" style="width:40%;">
+<div style="font-size: 1.1em;">
 <ul>
-<li>Humans are great at interpreting visual patterns</li>
-<li>Can reveal unexpected data properties</li>
 <li>Understandable to non-specialists, including managers and customers</li>
 <li>Viz are <em>lingua franca</em> across disciplines</li>
 <li>Easily replicated -&gt; More easily trusted</li>
-<li>Viz succeed when they raise deeper questions
-<ul>
-<li>Asking the next question indicates acceptance; facts prompt explanations</li>
-<li>“I wonder why that is….” or “Maybe that’s because…”</li>
-<li>Viz usually won’t settle major debates, but viz is the first step</li>
-</ul></li>
 </ul>
+</div>
+</div><div class="column" style="width:60%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/trustgap.png" class="quarto-figure quarto-figure-center" height="340"></p>
+</figure>
+</div>
+</div></div>
+<div class="callout callout-note no-icon callout-style-simple">
+<div class="callout-body">
+<div class="callout-content">
+<p>Reasons for mistrust include past episodes of non-reliability; lack of control, relevance or understanding; complexity; concerns about accuracy, quality, and robustness.</p>
+</div>
+</div>
+</div>
+<div class="source-url">
+<p><a href="https://drive.google.com/file/d/1yW6ha_XKUmoxEo6VEZ5yQVWiHaPa_Pm6/view?usp=sharing" target="_blank">KPMG</a></p>
+</div>
 <aside class="notes">
 <ul>
 <li>Pictures are easier than models or tables</li>
@@ -372,28 +513,60 @@
 <h2></h2>
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="images/owid_population_growth.png" class="quarto-figure quarto-figure-center" height="420"></p>
+<p><img data-src="images/owid_population_growth_2022.png" class="quarto-figure quarto-figure-center" height="420"></p>
 </figure>
 </div>
 <div class="callout callout-note no-icon callout-style-simple">
 <div class="callout-body">
 <div class="callout-content">
-<p>The world population curve has a sigmoid shape, also known as an S curve, in which growth increases and later decreases. A pop science book, <em>Population Bomb</em> by Ehrlich (1968), forecast mass starvation, since population was increasing exponentially but food production was increasing linearly. Why was Ehrlich’s forecast so far from correct?</p>
+<p>The world population curve has recently had a sigmoid shape, also known as an S curve, in which growth increases and later decreases.</p>
 </div>
 </div>
 </div>
 <div class="source-url">
 <p><a href="https://docs.google.com/presentation/d/1wQD2O976nyZdn4qm7OFSY9FTBCaVVTY4hEnyh3_EYas/edit?slide=id.p7#slide=id.p7" target="_blank">Our World in Data</a></p>
 </div>
-<p><img data-src="images/popbomb.jpg" class="absolute" style="top: 100px; right: 20px; height: 270px; "></p>
 <aside class="notes">
 <ul>
 <li>Population curve is a textbook sigmoid/S-curve</li>
 <li>Growth rate peaked ~1962 at ~2.1%/year, now ~1%/year</li>
 <li>UN medium-variant projection: ~10.4B by 2100</li>
-<li>Key driver: fertility decline (next slide topic?)</li>
+<li>Key driver: fertility decline (topic 2 slides ahead)</li>
 <li>The post-2024 portion is a projection, not observed data</li>
 <li>Sigmoid = logistic growth curve, common in biology, epidemiology, technology adoption</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="section-3" class="slide level2">
+<h2></h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/ehrlich_view_from_1968.png" class="quarto-figure quarto-figure-center" height="390"></p>
+</figure>
+</div>
+<div class="callout callout-note no-icon callout-style-simple">
+<div class="callout-body">
+<div class="callout-content">
+<p>Suppose the year is 1968. World population took more than a century to grow from 1 billion to 2 billion, then 33 years to reach 3 billion by 1960, and 8 years to pass 3.5 billion by 1968. What would you predict global population to be in 1998? 2028? A pop science book, <em>Population Bomb</em> by Ehrlich (1968), forecast mass starvation, since population was increasing exponentially but food production was increasing linearly. Why was Ehrlich’s forecast so far from correct?</p>
+</div>
+</div>
+</div>
+<div class="source-url">
+<p><a href="https://www.youtube.com/watch?v=YZWiRaIkXxg&amp;t=190s" target="_blank">Ehrlich 1970 TV interview</a></p>
+</div>
+<p><img data-src="images/popbomb.jpg" class="absolute" style="top: 100px; right: 20px; height: 270px; "></p>
+<aside class="notes">
+<ul>
 <li>Ehrlich assumed that exponential growth would continue indefinitely, a faulty assumption</li>
 <li>Ehrlich failed to appreciate the effects of how declining child mortality, improving contraception and family planning would affect future mortality, even though the signs were there in the data</li>
 </ul>
@@ -409,7 +582,38 @@
           display:block!important;
       }</style></aside>
 </section>
-<section id="section-3" class="slide level2">
+<section id="section-4" class="slide level2">
+<h2></h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/ehrlich_why_fertility_yields.png" class="quarto-figure quarto-figure-center" height="380"></p>
+</figure>
+</div>
+<div class="callout callout-note no-icon callout-style-simple">
+<div class="callout-body">
+<div class="callout-content">
+<p>Family planning methods improved dramatically, and agricultural yields increased dramatically, so the mass starvation did not come to pass. What other factors might have contributed to the changes in the population curve?</p>
+</div>
+</div>
+</div>
+<div class="source-url">
+<p><a href="https://ourworldindata.org/grapher/children-born-per-woman" target="_blank">Our World in Data: fertility</a> | <a href="https://ourworldindata.org/grapher/cereal-yield" target="_blank">Our World in Data: cereal yields</a> | <a href="https://www.smithsonianmag.com/innovation/book-incited-worldwide-fear-overpopulation-180967499/" target="_blank">Mann (2018)</a></p>
+</div>
+<aside class="notes">
+
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="section-5" class="slide level2">
 <h2></h2>
 <div class="quarto-figure quarto-figure-center">
 <figure>
@@ -451,27 +655,89 @@
 <h2>SDPD Crime Reports Near UCSD</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="images/ucsd_crime_2012.png" class="quarto-figure quarto-figure-center" height="400"></p>
+<p><img data-src="images/ucsd_crime_2025.png" class="quarto-figure quarto-figure-center" height="400"></p>
 </figure>
 </div>
 <div class="callout callout-note no-icon callout-style-simple">
 <div class="callout-body">
 <div class="callout-content">
-<p>This map graphs one year of San Diego Police Department police reports. When is data zero vs.&nbsp;missing? Provenance is key. What kind of decisions could this inform?</p>
+<p>This map graphs one year of San Diego Police Department police reports, by type and location.<br>What do you notice?</p>
 </div>
 </div>
 </div>
 <div class="source-url">
-<p><a href="http://bar.rady.ucsd.edu/maps.html" target="_blank">Hansen</a></p>
+<p><a href="http://bar.rady.ucsd.edu/maps.html" target="_blank">Hansen</a> | <a href="https://data.sandiego.gov/datasets/police-nibrs/" target="_blank">San Diego Open Data (2025)</a></p>
 </div>
 <aside class="notes">
 <ul>
-<li>This map shows SDPD data on crimes reported near UCSD’s main campus in 2012</li>
+<li>This map shows SDPD data on crimes reported near UCSD’s main campus in 2025</li>
 <li>Note: On-campus crimes were reported to UCSD’s campus police rather than SDPD. Campus tends to be safe but I’m not sure it’s this safe</li>
 <li>Still, something like this might help you decide where to live, or what to worry about</li>
 <li>Professor Hansen teaches in the MSBA program and maintains an online tutorial to do a bunch of cool analytics stuff</li>
-<li>Updating this with 2022 data would be a good challenge if you have free time</li>
+<li>The map was rebuilt with 2025 data by scripts/make_ucsd_crime_map.R. Updating it each year would be a good challenge if you have free time</li>
 </ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="sdpd-crime-reports-near-ucsd-1" class="slide level2">
+<h2>SDPD Crime Reports Near UCSD</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/ucsd_crime_2025_campus.png" class="quarto-figure quarto-figure-center" height="400"></p>
+</figure>
+</div>
+<div class="callout callout-note no-icon callout-style-simple">
+<div class="callout-body">
+<div class="callout-content">
+<p>When is data zero vs.&nbsp;missing? Provenance is key. Is campus really that safe?</p>
+</div>
+</div>
+</div>
+<div class="source-url">
+<p><a href="https://data.sandiego.gov/datasets/police-nibrs/" target="_blank">San Diego Open Data (2025)</a></p>
+</div>
+<aside class="notes">
+
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="sdpd-and-ucsd-pd-crime-reports-near-ucsd" class="slide level2">
+<h2>SDPD and UCSD PD Crime Reports Near UCSD</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/ucsd_crime_2025_campus_ucsdpd.png" class="quarto-figure quarto-figure-center" height="400"></p>
+</figure>
+</div>
+<div class="callout callout-note no-icon callout-style-simple">
+<div class="callout-body">
+<div class="callout-content">
+<p>How do our conclusions change after we add UCSD PD data to the map?</p>
+</div>
+</div>
+</div>
+<div class="source-url">
+<p><a href="https://data.sandiego.gov/datasets/police-nibrs/" target="_blank">San Diego Open Data (2025)</a> | <a href="https://www.police.ucsd.edu/docs/reports/callsandarrests/Calls_and_Arrests.asp" target="_blank">UC San Diego Police (2026)</a></p>
+</div>
+<aside class="notes">
+
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -486,6 +752,7 @@
 </section>
 <section id="data-provenance" class="slide level2 smaller">
 <h2>Data <em>Provenance</em></h2>
+<div style="font-size: 1.1em;">
 <ul>
 <li>Describes people, entities, and activities involved in producing, compiling, transforming &amp; sharing data
 <ul>
@@ -496,11 +763,13 @@
 </ul></li>
 <li>When can you trust provenance information?
 <ul>
-<li>Usually, provenance descriptions are imperfect. Best to treat provenance doc claims as hypotheses to be verified in the data</li>
-<li>Financial variables are most likely to be accurate due to auditing requirements</li>
+<li>Usually, provenance descriptions are imperfect. Best to treat provenance claims as hypotheses to be confirmed</li>
+<li>Financial variables are most likely to be accurate due to auditing reqs</li>
 <li>Sometimes, provenance descriptions are marketing documents</li>
 </ul></li>
 </ul>
+</div>
+<div style="font-size: 1.3em;">
 <div class="callout callout-note no-icon callout-style-simple">
 <div class="callout-body">
 <div class="callout-content">
@@ -508,33 +777,78 @@
 </div>
 </div>
 </div>
+</div>
 <div class="source-url">
 <p><a href="https://technologyadvice.com/blog/business-intelligence/data-provenance/" target="_blank">Jungco (2025)</a></p>
 </div>
+<aside class="notes">
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
-<section id="section-4" class="slide level2" style="padding-top: 0; margin-top: -20px;">
+<section id="why-does-the-polar-bear-cub-ask-about-his-family" class="slide level2 stretch-break">
+<h2>Why does the polar bear cub ask about his family?</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/stretch_break/polar_bears.jpg" class="quarto-figure quarto-figure-center" height="340"></p>
+</figure>
+</div>
+<div class="callout callout-note no-icon callout-style-simple">
+<div class="callout-body">
+<div class="callout-content">
+<p>The cub asks his mother, “Am I really a polar bear?” “Of course. I am a polar bear, your father is a polar bear, and so were your grandparents. Why do you ask?” “Because I am freezing.”</p>
+</div>
+</div>
+</div>
+<div class="break-corner">
+<svg class="sbc" xmlns="http://www.w3.org/2000/svg" viewbox="0 0 200 230" width="180" height="207" role="img" aria-label="A cartoon polar bear stretching"><defs><clippath id="d1ab"><ellipse cx="100.0" cy="153.0" rx="37.0" ry="45.0" fill="#000"></ellipse></clippath><clippath id="d1ah"><ellipse cx="100.0" cy="80.0" rx="38.0" ry="34.0" fill="#000"></ellipse></clippath></defs><ellipse cx="100" cy="213" rx="48" ry="6" fill="#000" opacity="0.12"></ellipse><g class="sbc-fig"><ellipse cx="135.0" cy="180.0" rx="9.0" ry="8.0" fill="#f5f0e1" stroke="#6b6258" stroke-width="2.6"></ellipse><ellipse cx="82.0" cy="205.0" rx="15.0" ry="8.5" fill="#f5f0e1" stroke="#6b6258" stroke-width="2.6"></ellipse><ellipse cx="118.0" cy="205.0" rx="15.0" ry="8.5" fill="#f5f0e1" stroke="#6b6258" stroke-width="2.6"></ellipse><ellipse cx="100.0" cy="153.0" rx="37.0" ry="45.0" fill="#f5f0e1" stroke="#6b6258" stroke-width="2.6"></ellipse><ellipse cx="100.0" cy="160.0" rx="23.3" ry="31.5" fill="#fffdf6" clip-path="url(#d1ab)"></ellipse><g class="sbc-armL" style="transform-origin: 69px 128px"><rect x="61.5" y="123" width="15" height="54" rx="7.5" fill="#f5f0e1" stroke="#6b6258" stroke-width="2.6"></rect></g><g class="sbc-armR" style="transform-origin: 131px 128px"><rect x="123.5" y="123" width="15" height="54" rx="7.5" fill="#f5f0e1" stroke="#6b6258" stroke-width="2.6"></rect></g><circle cx="72" cy="56" r="9" fill="#f5f0e1" stroke="#6b6258" stroke-width="2.6"></circle><circle cx="72" cy="57" r="5.0" fill="#d9d2c4"></circle><circle cx="128" cy="56" r="9" fill="#f5f0e1" stroke="#6b6258" stroke-width="2.6"></circle><circle cx="128" cy="57" r="5.0" fill="#d9d2c4"></circle><ellipse cx="100.0" cy="80.0" rx="38.0" ry="34.0" fill="#f5f0e1" stroke="#6b6258" stroke-width="2.6"></ellipse><ellipse cx="100.0" cy="92.0" rx="15.0" ry="11.0" fill="#f0eadc"></ellipse><circle cx="75" cy="89" r="5.5" fill="#f4a6a0" opacity="0.55"></circle><circle cx="125" cy="89" r="5.5" fill="#f4a6a0" opacity="0.55"></circle><g class="sbc-open"><circle cx="86" cy="78" r="4.4" fill="#221a1a"></circle><circle cx="84.6" cy="76.4" r="1.5" fill="#ffffff"></circle><circle cx="114" cy="78" r="4.4" fill="#221a1a"></circle><circle cx="112.6" cy="76.4" r="1.5" fill="#ffffff"></circle></g><g class="sbc-shut"><path d="M 80.5 79.5 Q 86 72.5 91.5 79.5" fill="none" stroke="#6b6258" stroke-width="2.6" stroke-linecap="round"></path><path d="M 108.5 79.5 Q 114 72.5 119.5 79.5" fill="none" stroke="#6b6258" stroke-width="2.6" stroke-linecap="round"></path></g><path class="sbc-smile" d="M 94.5 95.38 Q 97.3 99.38 100 95.38 Q 102.7 99.38 105.5 95.38" fill="none" stroke="#6b6258" stroke-width="2" stroke-linecap="round"></path><g class="sbc-yawn"><ellipse cx="100.0" cy="99.4" rx="5.0" ry="6.0" fill="#6a2433" stroke="#6b6258" stroke-width="1.6"></ellipse><ellipse cx="100.0" cy="102.4" rx="3.0" ry="2.4" fill="#f08a9b"></ellipse></g><ellipse cx="100.0" cy="87.4" rx="6.5" ry="4.7" fill="#1f1a18"></ellipse></g></svg>
+<p><span class="break-timer">Stretch break 1:00</span></p>
+</div>
+<aside class="notes">
+
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="section-6" class="slide level2" style="padding-top: 0; margin-top: -20px;">
 <h2></h2>
 <div class="columns" style="margin-top: -10px; gap: 0px;">
 <div class="column" style="width: 50%; line-height: 0;">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="images/merrill-number%20goes%20up.png" class="quarto-figure quarto-figure-center" style="margin: 0 0 3px 0;" height="243"></p>
+<p><img data-src="images/merrill-number%20goes%20up.png" class="quarto-figure quarto-figure-center" style="margin: 0 0 3px 0;" height="205"></p>
 </figure>
 </div>
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="images/merrill-lines%20diverge.png" class="quarto-figure quarto-figure-center" style="margin: 3px 0 0 0;" height="243"></p>
+<p><img data-src="images/merrill-lines%20diverge.png" class="quarto-figure quarto-figure-center" style="margin: 3px 0 0 0;" height="205"></p>
 </figure>
 </div>
 </div><div class="column" style="width: 50%; line-height: 0;">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="images/merrill-number%20goes%20updown%20when%20something%20happened.png" class="quarto-figure quarto-figure-center" style="margin: 0 0 3px 0;" height="243"></p>
+<p><img data-src="images/merrill_event_ecommerce.png" class="quarto-figure quarto-figure-center" style="margin: 0 0 3px 0;" height="205"></p>
 </figure>
 </div>
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="images/merrill-bimodal.png" class="quarto-figure quarto-figure-center" style="margin: 3px 0 0 0;" height="243"></p>
+<p><img data-src="images/merrill-bimodal.png" class="quarto-figure quarto-figure-center" style="margin: 3px 0 0 0;" height="205"></p>
 </figure>
 </div>
 </div></div>
@@ -547,8 +861,20 @@
 </div>
 </div>
 </div>
+<aside class="notes">
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
-<section id="section-5" class="slide level2">
+<section id="section-7" class="slide level2">
 <h2></h2>
 <div class="quarto-figure quarto-figure-center">
 <figure>
@@ -681,9 +1007,7 @@
 <section id="customer-analytics" class="title-slide slide level1 center">
 <h1>Customer Analytics</h1>
 <aside class="notes">
-<ul>
-<li>Bring name tents &amp; sharpies on day 1</li>
-</ul>
+
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -700,6 +1024,7 @@
 <h2>Customer</h2>
 <div class="columns">
 <div class="column" style="width:65%;">
+<div style="font-size: 1.18em;">
 <ul>
 <li>Receives good or service in exchange for payment (money, time, attention)</li>
 <li>Has agency: Can say “no”</li>
@@ -707,6 +1032,7 @@
 <li>“There is only one boss. The customer. And he can fire everybody in the company from the chairman on down, simply by spending his money somewhere else.” -Walton</li>
 <li>“In the long term, there’s never any misalignment between customer interests and shareholder interests.” -Bezos</li>
 </ul>
+</div>
 <div class="callout callout-note no-icon callout-style-simple">
 <div class="callout-body">
 <div class="callout-content">
@@ -725,7 +1051,7 @@
 <ul>
 <li>The image is a dall-e2 drawing of ‘happy customer with a shopping cart’</li>
 <li>Client: Requires a service that is personally customized to their individual needs, possibly including the act of discovering their individual needs; often implies a longer term relationship or some type of fiduciary duty; trust is especially important.</li>
-<li>Consumer: the one who uses the good or service; eg mom is customer but baby is consumer I kind of like the Serif theme.</li>
+<li>Consumer: the one who uses the good or service; eg mom is customer but baby is consumer</li>
 </ul>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -745,7 +1071,7 @@
 <div class="column" style="width:65%;">
 <ul>
 <li>Using data to improve decisions</li>
-<li>Popularized by Charles Taylor in 1910s</li>
+<li>Popularized by Frederick Taylor in 1910s</li>
 <li>Further popularized by <em>Moneyball</em> (2011)</li>
 <li>From less to more sophisticated: Measurement, Heuristics, Graphics, Models, Predictions, Automation, Optimization, Personalization, …</li>
 <li>Can be deceptively difficult</li>
@@ -781,42 +1107,40 @@
           display:block!important;
       }</style></aside>
 </section>
-<section id="first-law-of-customer-analytics" class="slide level2">
-<h2>First Law of Customer Analytics</h2>
+<section id="laws-of-customer-analytics" class="slide level2">
+<h2>Laws of Customer Analytics</h2>
 <ul>
 <li>No Customers, No Business</li>
-<li>No Customers -&gt; <br>No Revenue -&gt; <br>No Profit -&gt; <br>No Business <br><em>QED</em></li>
-</ul>
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p>Which owners or employees in the business can afford to ignore customers?</p>
-</div>
-</div>
-</div>
-</section>
-<section id="second-law-of-customer-analytics" class="slide level2 smaller">
-<h2>Second Law of Customer Analytics</h2>
+<li>More Customers, More Profits
 <ul>
-<li>More Customers, More Profits</li>
-<li>More Customers -&gt; <br>More Revenue -&gt; <br>More Profit <br><em>QED</em>
-<ul>
-<li>These are empirical tendencies, not logical necessities</li>
+<li>This is an empirical tendency, not a logical necessity</li>
 <li>Individual customers can be unprofitable if (price-cost)&lt;0</li>
 </ul></li>
 <li>Marketing Objective: Maximize Long-term Profits
 <ul>
 <li>Long-term focus mostly aligns our interest with customers;<br>Sidesteps or reduces most ethical dilemmas</li>
-<li>Long-term focus seems to first attract customers, then retain and develop them</li>
 </ul></li>
 </ul>
 <div class="callout callout-note no-icon callout-style-simple">
 <div class="callout-body">
 <div class="callout-content">
-<p>Marketing has a marketing problem. Most people confuse marketing with ads; sales; or bullshit (“persuasive speech without regard for the truth”). This is because real marketing decisions are made at the top of the org, and short-term incentives often lead marketers into unethical choices.</p>
+<p>Marketing has a marketing problem. Most people confuse marketing with ads; sales; or bullshit (“persuasive speech without regard for the truth”). This is because real marketing decisions are made at the top of the org, short-term incentives often lead marketers into unethical choices, and most people do not have the skill level needed to recognize great marketing.</p>
 </div>
 </div>
 </div>
+<aside class="notes">
+
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="example-of-great-marketing-netflix" class="slide level2 smaller">
 <h2>Example of Great Marketing: Netflix</h2>
@@ -839,35 +1163,12 @@
 <div class="callout callout-note no-icon callout-style-simple">
 <div class="callout-body">
 <div class="callout-content">
-<p>Strategic consistency reduces customer risk. Other EDLP (vs High-Low) businesses: Costco, Trader Joes, Walmart. Common tension between short-term management and long-term strategies.</p>
+<p>Strategic consistency reduces customer risk. Other EDLP (vs High-Low) businesses: Costco, Trader Joe’s, Walmart. Common tension between short-term management and long-term strategies.</p>
 </div>
 </div>
 </div>
-</section>
-<section id="how-can-we-use-customer-data" class="slide level2">
-<h2>How can we use customer data?</h2>
-<ul>
-<li>Businesses have 4, and only 4, ways to make money:<br>Acquire, develop, retain and “fire” customers
-<ul>
-<li>This is called Customer Relationship Management (CRM): week 8</li>
-</ul></li>
-<li>Marketing mix (“4 P’s”): Improve product offerings, prices, promotion, distribution. Tactics we use to attract, develop, retain and fire customers</li>
-<li>Incorporate customer heterogeneity for targeting, personalization, recommendations, product development…</li>
-</ul>
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p>Firing customers is typically indirect, such as withdrawing preferred products or declining to encourage further purchasing. Why is firing customers usually controversial?</p>
-</div>
-</div>
-</div>
+<p><img data-src="images/Netflix_Logo.png" class="absolute" style="top: 5px; right: 20px; height: 50px; "></p>
 <aside class="notes">
-<ul>
-<li>We’ll go deeper into that first bullet in week 9; this is how smart firms think about customer data internally</li>
-<li>That 2nd bullet reflects the outdated “4 Ps” thinking we talked about last week, but illustrates some available levers</li>
-<li>Third bullet will be the focus of weeks 3 &amp; 6</li>
-<li>What are examples of privacy &amp; security? (Ad fraud, financial fraud, …)</li>
-</ul>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -894,33 +1195,8 @@
 </div>
 </div>
 <p><img data-src="images/Nielsen_Logo.jpg" class="absolute" style="top: -10px; right: 20px; height: 80px; "></p>
-</section>
-<section id="section-6" class="slide level2">
-<h2></h2>
-<div class="columns">
-<div class="column" style="width:60%;">
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img data-src="images/goya1.png" class="quarto-figure quarto-figure-center" height="600"></p>
-</figure>
-</div>
-</div><div class="column" style="width:40%;">
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p>On July 9, 2020, the CEO of Goya praised President Trump during a White House meeting, generating calls for a consumer boycott.</p>
-</div>
-</div>
-</div>
-</div></div>
-<div class="source-url">
-<p><a href="https://pubsonline.informs.org/doi/pdf/10.1287/mksc.2022.1386" target="_blank">Liaukonyte, Tuchman &amp; Zhu (2022)</a></p>
-</div>
 <aside class="notes">
-<ul>
-<li>“On July 9, 2020, the CEO of Goya, a national Latin foods brand with an estimated $2 billion in annual global sales, praised President Donald Trump during a White House meeting.”</li>
-<li>Source: Liaukonyte, Tuchman &amp; Zhu (2022)</li>
-</ul>
+
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -933,32 +1209,25 @@
           display:block!important;
       }</style></aside>
 </section>
-<section id="section-7" class="slide level2">
-<h2></h2>
-<div class="columns">
-<div class="column" style="width:60%;">
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img data-src="images/goya2.png" class="quarto-figure quarto-figure-center" height="600"></p>
-</figure>
-</div>
-</div><div class="column" style="width:40%;">
+<section id="example-glp-1-drugs-shock-food-demand" class="slide level2">
+<h2>Example: GLP-1 drugs shock food demand</h2>
+<ul>
+<li>GLP-1 drugs such as Ozempic, Wegovy, Mounjaro and Zepbound suppress appetite</li>
+<li>By mid-2024, about 1 in 6 US households reported at least 1 user, up from about 1 in 9 in late 2023</li>
+<li>Food companies had to decide fast whether to do nothing, shrink portions, reformulate or launch new products</li>
+</ul>
 <div class="callout callout-note no-icon callout-style-simple">
 <div class="callout-body">
 <div class="callout-content">
-<p>Despite calls for a boycott, total sales rose, mostly because Republican areas started buying Goya. Without customer data, we would be shooting in the dark.</p>
+<p>Before betting a product line on GLP-1 users, you would want to know which categories lose, which gain, and how large the changes are. Where would those data come from?</p>
 </div>
 </div>
 </div>
-</div></div>
 <div class="source-url">
-<p><a href="https://pubsonline.informs.org/doi/pdf/10.1287/mksc.2022.1386" target="_blank">Liaukonyte, Tuchman &amp; Zhu (2022)</a></p>
+<p><a href="https://drive.google.com/file/d/1twB11QEci2p6rB4umKyoWGCz-D_N7GeA/view?usp=drive_link" target="_blank">Hristakeva et al.&nbsp;(2026)</a></p>
 </div>
 <aside class="notes">
-<ul>
-<li>Despite the calls for boycott, total sales rose, mostly because Republican areas started buying Goya</li>
-<li>Without customer data, we would be shooting in the dark in trying to figure out how social media polarization affected brand sales</li>
-</ul>
+
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -973,6 +1242,42 @@
 </section>
 <section id="section-8" class="slide level2">
 <h2></h2>
+<div class="columns">
+<div class="column" style="width:60%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/glp1_fig4_category_spending.png" class="quarto-figure quarto-figure-center" height="580"></p>
+</figure>
+</div>
+</div><div class="column" style="width:40%;">
+<div class="callout callout-note no-icon callout-style-simple">
+<div class="callout-body">
+<div class="callout-content">
+<p>Within 6 months, households with a GLP-1 user cut grocery spending about 5% and savory snacks about 10%, compared to similar households without a user.</p>
+<p>Without customer data, we would be shooting in the dark. Which categories lost the most spending?</p>
+</div>
+</div>
+</div>
+</div></div>
+<div class="source-url">
+<p><a href="https://drive.google.com/file/d/1twB11QEci2p6rB4umKyoWGCz-D_N7GeA/view?usp=drive_link" target="_blank">Hristakeva et al.&nbsp;(2026)</a></p>
+</div>
+<aside class="notes">
+
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="section-9" class="slide level2">
+<h2></h2>
 <div class="quarto-figure quarto-figure-center">
 <figure>
 <p><img data-src="images/yavorsky-4types.png" class="quarto-figure quarto-figure-center" height="400"></p>
@@ -985,8 +1290,21 @@
 </div>
 </div>
 </div>
+<aside class="notes">
+
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
-<section id="section-9" class="slide level2">
+<section id="section-10" class="slide level2">
 <h2></h2>
 <div class="quarto-figure quarto-figure-center">
 <figure>
@@ -1032,7 +1350,7 @@
 </div>
 </div>
 <div class="source-url">
-<p><a href="https://drive.google.com/file/d/1CODf7SpBS_-19jmR_mDCOaQRf3V24uaw/view?usp=sharing" target="_blank"><em>Conversion Rate Optimization Report</em></a></p>
+<p><a href="https://drive.google.com/file/d/1fZEGiCFbvLpU14JdMoeNqyPSRPfqnkF2/view?usp=sharing" target="_blank"><em>Conversion Rate Optimization Report</em></a></p>
 </div>
 <aside class="notes">
 <ul>
@@ -1118,29 +1436,40 @@
 </div>
 </div>
 </div>
-</section>
-<section id="analytics-truisms" class="slide level2">
-<h2>Analytics truisms</h2>
-<ul>
-<li>Analytics matters more in B2C than B2B (why?)</li>
-<li>Selection effects are usually large
-<ul>
-<li>treatment effects are usually small</li>
-<li>Key exceptions: Price or “free” giveaways</li>
-</ul></li>
-<li>Agencies lie about data sometimes</li>
-<li>“If it’s written in LaTeX, it’s probably correct”</li>
-</ul>
 <aside class="notes">
-<ul>
-<li>Make sure nobody broke your code before you report huge anomalies</li>
-<li>Always start with univariate descriptions and bivariate visualizations to test your understanding of the data</li>
-<li>Beware outliers, especially in internet data; but understanding them can reveal a lot</li>
-<li>Model-free evidence helps establish credibility before building models</li>
-<li>Bayesian and Frequentist approaches usually offer similar insights, despite the cults</li>
-<li>Simple models often perform similarly to complicated models in small and medium data</li>
-<li>Given enough data, most flexible models should perform similarly</li>
-</ul>
+
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="why-do-sea-otters-float-with-their-feet-in-the-air" class="slide level2 stretch-break">
+<h2>Why do sea otters float with their feet in the air?</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/stretch_break/otter_paws_up_preview.jpg" class="quarto-figure quarto-figure-center" height="340"></p>
+</figure>
+</div>
+<div class="callout callout-note no-icon callout-style-simple">
+<div class="callout-body">
+<div class="callout-content">
+<p>To trip low-flying birds.</p>
+</div>
+</div>
+</div>
+<div class="break-corner">
+<svg class="sbc" xmlns="http://www.w3.org/2000/svg" viewbox="0 0 200 230" width="180" height="207" role="img" aria-label="A cartoon sea otter stretching"><defs><clippath id="d1bb"><ellipse cx="100.0" cy="153.0" rx="37.0" ry="45.0" fill="#000"></ellipse></clippath><clippath id="d1bh"><ellipse cx="100.0" cy="80.0" rx="38.0" ry="34.0" fill="#000"></ellipse></clippath></defs><ellipse cx="100" cy="213" rx="48" ry="6" fill="#000" opacity="0.12"></ellipse><g class="sbc-fig"><path d="M 128 186 C 160 192 178 174 172 150 C 169 138 176 130 182 126" fill="none" stroke="#3a2e2a" stroke-width="20.2" stroke-linecap="round"></path><path d="M 128 186 C 160 192 178 174 172 150 C 169 138 176 130 182 126" fill="none" stroke="#7b5b44" stroke-width="15" stroke-linecap="round"></path><ellipse cx="82.0" cy="205.0" rx="15.0" ry="8.5" fill="#4e3a2c" stroke="#3a2e2a" stroke-width="2.6"></ellipse><ellipse cx="118.0" cy="205.0" rx="15.0" ry="8.5" fill="#4e3a2c" stroke="#3a2e2a" stroke-width="2.6"></ellipse><ellipse cx="100.0" cy="153.0" rx="37.0" ry="45.0" fill="#7b5b44" stroke="#3a2e2a" stroke-width="2.6"></ellipse><ellipse cx="100.0" cy="160.0" rx="23.3" ry="31.5" fill="#a08064" clip-path="url(#d1bb)"></ellipse><g class="sbc-armL" style="transform-origin: 69px 128px"><rect x="61.5" y="123" width="15" height="54" rx="7.5" fill="#7b5b44" stroke="#3a2e2a" stroke-width="2.6"></rect><circle cx="69" cy="169.5" r="7.5" fill="#4e3a2c" stroke="#3a2e2a" stroke-width="2.6"></circle></g><g class="sbc-armR" style="transform-origin: 131px 128px"><rect x="123.5" y="123" width="15" height="54" rx="7.5" fill="#7b5b44" stroke="#3a2e2a" stroke-width="2.6"></rect><circle cx="131" cy="169.5" r="7.5" fill="#4e3a2c" stroke="#3a2e2a" stroke-width="2.6"></circle></g><circle cx="68" cy="62" r="6.5" fill="#dcc7a6" stroke="#3a2e2a" stroke-width="2.6"></circle><circle cx="68" cy="63" r="3.6" fill="#7b5b44"></circle><circle cx="132" cy="62" r="6.5" fill="#dcc7a6" stroke="#3a2e2a" stroke-width="2.6"></circle><circle cx="132" cy="63" r="3.6" fill="#7b5b44"></circle><ellipse cx="100.0" cy="80.0" rx="38.0" ry="34.0" fill="#dcc7a6" stroke="#3a2e2a" stroke-width="2.6"></ellipse><ellipse cx="100.0" cy="92.0" rx="17.0" ry="11.0" fill="#f3e7cf"></ellipse><circle cx="75" cy="89" r="5.5" fill="#f4a6a0" opacity="0.55"></circle><circle cx="125" cy="89" r="5.5" fill="#f4a6a0" opacity="0.55"></circle><g class="sbc-open"><circle cx="86" cy="78" r="4.4" fill="#221a1a"></circle><circle cx="84.6" cy="76.4" r="1.5" fill="#ffffff"></circle><circle cx="114" cy="78" r="4.4" fill="#221a1a"></circle><circle cx="112.6" cy="76.4" r="1.5" fill="#ffffff"></circle></g><g class="sbc-shut"><path d="M 80.5 79.5 Q 86 72.5 91.5 79.5" fill="none" stroke="#3a2e2a" stroke-width="2.6" stroke-linecap="round"></path><path d="M 108.5 79.5 Q 114 72.5 119.5 79.5" fill="none" stroke="#3a2e2a" stroke-width="2.6" stroke-linecap="round"></path></g><path class="sbc-smile" d="M 94.5 95.38 Q 97.3 99.38 100 95.38 Q 102.7 99.38 105.5 95.38" fill="none" stroke="#3a2e2a" stroke-width="2" stroke-linecap="round"></path><g class="sbc-yawn"><ellipse cx="100.0" cy="99.4" rx="5.0" ry="6.0" fill="#6a2433" stroke="#3a2e2a" stroke-width="1.6"></ellipse><ellipse cx="100.0" cy="102.4" rx="3.0" ry="2.4" fill="#f08a9b"></ellipse></g><ellipse cx="100.0" cy="87.4" rx="6.5" ry="4.7" fill="#2b1d17"></ellipse><line x1="85" y1="92" x2="68" y2="89" stroke="#3a2e2a" stroke-width="1.2" opacity="0.6" stroke-linecap="round"></line><line x1="85" y1="92" x2="68" y2="95" stroke="#3a2e2a" stroke-width="1.2" opacity="0.6" stroke-linecap="round"></line><line x1="115" y1="92" x2="132" y2="89" stroke="#3a2e2a" stroke-width="1.2" opacity="0.6" stroke-linecap="round"></line><line x1="115" y1="92" x2="132" y2="95" stroke="#3a2e2a" stroke-width="1.2" opacity="0.6" stroke-linecap="round"></line></g></svg>
+<p><span class="break-timer">Stretch break 1:00</span></p>
+</div>
+<aside class="notes">
+
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1157,6 +1486,19 @@
 <section id="vocab" class="title-slide slide level1 center">
 <h1>Vocab</h1>
 <p>Common language facilitates communication</p>
+<aside class="notes">
+
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="customer-level" class="slide level2">
 <h2>Customer level</h2>
@@ -1173,15 +1515,27 @@
 </div>
 </div>
 </div>
+<aside class="notes">
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="product-level" class="slide level2">
 <h2>Product level</h2>
 <ul>
 <li>Product/service/experience: Distinct offering that provides the core benefit</li>
 <li>Features: Aspects of a product providing additional tangible or intangible benefits</li>
-<li>Value proposition: Statement that describes utility( Core benefit + features - price )</li>
+<li>Value proposition: Statement that describes product utility: Core benefit + features - price - other costs</li>
 <li>Contribution margin: Price — marginal cost</li>
-<li>Competitor: Any paid or free alternative that addresses the core need. E.g., commute by bike, walk, bus, trolley, Uber, scooter, skateboard; work from home</li>
+<li>Competitor: Any paid or free alternative that addresses the core need. E.g., commute by bike, walk, bus, trolley, Uber, scooter, skateboard; work from home or teleconference</li>
 </ul>
 <aside class="notes">
 <ul>
@@ -1212,13 +1566,6 @@
 <li>Ads &amp; sales: Worthless without good value prop and positive margin</li>
 </ul></li>
 </ul>
-<div class="callout callout-note no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<p>In what markets do Uber and Zoom compete?</p>
-</div>
-</div>
-</div>
 <div class="source-url">
 <p><a href="https://www.youtube.com/watch?v=g_HPJ6KEQsM" target="_blank">How to be good at marketing, by yours truly</a> | <a href="https://archive.org/details/on-bullshit-by-harry-frankfurt" target="_blank">Frankfurt (2005)</a></p>
 </div>
@@ -1251,50 +1598,88 @@
 <div class="callout callout-note no-icon callout-style-simple">
 <div class="callout-body">
 <div class="callout-content">
-<p>You need to know these well if you interview for marketing roles. Generations of marketing professionals were educated and continue to think this way. Still relevant, but less central, thanks to customer data &amp; analytics abundance. MGT 103 complements this course well by covering these topics in depth, but without the same deep focus on customer data.</p>
+<p>You need to know these well if you interview for marketing roles. Generations of marketing professionals were educated and continue to think this way. Still relevant, but less central, thanks to customer data &amp; analytics abundance. MGT 103 complements this course well by covering these topics in depth, but without the same hands-on focus on customer data.</p>
 </div>
 </div>
 </div>
 <div class="source-url">
 <p><a href="https://griffinandco.marketing/blog/2018/10/25/the-5cs-of-marketing" target="_blank">Griffin &amp; Co</a> | <a href="https://www.coursera.org/articles/4-ps-of-marketing" target="_blank">Coursera</a> | <a href="https://en.wikipedia.org/wiki/Marketing" target="_blank">Wikipedia</a></p>
 </div>
+<aside class="notes">
+
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
-<section id="section-10" class="slide level2">
+<section id="section-11" class="slide level2">
 <h2></h2>
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="images/mgt100alum.png" class="quarto-figure quarto-figure-center" height="500"></p>
-</figure>
-</div>
-</section>
-<section id="mgt-100-principles" class="slide level2 smaller">
-<h2>MGT 100 Principles</h2>
-<ul>
-<li>Survey the field broadly, pointers for deeper learning. <a href="https://www.datacamp.com/blog/top-15-data-scientist-skills" target="_blank">Why R?</a></li>
-<li>Piazza for all asynchronous interaction. No email or canvas messages
-<ul>
-<li>Important for fairness, timeliness, contribution scores &amp; instructional team collaboration</li>
-</ul></li>
-<li>“When it comes to LLMs, skillful prompting leaves amateurs in the dust.”</li>
-</ul>
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img data-src="images/three_fits.png" class="quarto-figure quarto-figure-center" height="280"></p>
+<p><img data-src="images/mgt100alum.png" class="quarto-figure quarto-figure-center" height="440"></p>
 </figure>
 </div>
 <div class="callout callout-note no-icon callout-style-simple">
 <div class="callout-body">
 <div class="callout-content">
-<p>Y axes indicate the human-expert task-completion time (in hours) that a frontier agent can complete with 50% reliability. Cox (2006) said “How [the] translation from subject-matter problem to statistical model is done is often the most critical part of an analysis.” What is model mis-specification? How does this figure into the public conversation about future AI capabilities? Will AI become all-powerful or should you study and build skills?</p>
+<p>A Spring 2025 student wrote this soon after graduating, from a job building demand curves at a food producer. Which of these habits will you adopt?</p>
 </div>
 </div>
 </div>
-<div class="source-url">
-<p><a href="https://www.lesswrong.com/posts/ZEuDH2W3XdRaTwpjD/hyperbolic-model-fits-metr-capabilities-estimate-worse-than" target="_blank">gjm (2025)</a></p>
-</div>
+<aside class="notes">
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
-<section id="how-i-use-and-dont-use-llms-apr.-2026" class="slide level2 smaller">
-<h2>How I use and don’t use LLMs (Apr.&nbsp;2026)</h2>
+<section id="repeatable-routine-for-content-weeks" class="slide level2">
+<h2>Repeatable routine for content weeks</h2>
+<ol type="1">
+<li>Read the week’s reading</li>
+<li>Watch the video, with the slides open</li>
+<li>Write notes by hand, photograph them, and submit on Canvas</li>
+<li>Engage on Piazza: ask, answer or upvote</li>
+<li>Run the week’s R script, 1 line at a time to understand</li>
+<li>Code: extend the script in the coding competition on Canvas</li>
+</ol>
+<p>Classes will focus on tutoring. Attendance is purely optional. We will spend time on upvoted Piazza questions first, then collect questions from the room, like a tutoring session.</p>
+<div class="callout callout-note no-icon callout-style-simple">
+<div class="callout-body">
+<div class="callout-content">
+<p>The <a href="https://kennethcwilbur.github.io/mgt100/" target="_blank">github site</a> lists every step in every relevant week to make things easier.</p>
+</div>
+</div>
+</div>
+<aside class="notes">
+
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="how-i-use-and-dont-use-llms-jan.-2027" class="slide level2 smaller">
+<h2>How I use and don’t use LLMs (Jan.&nbsp;2027)</h2>
 <div class="columns">
 <div class="column" style="width:50%;">
 <ul>
@@ -1304,13 +1689,12 @@
 <li>Read challenging material</li>
 <li>Ideate or scope projects</li>
 <li>Decide how to code what I want</li>
-<li>Verify code does what I asked</li>
 <li>Write first drafts of anything I care about<br>(“Writing is thinking”)</li>
 </ul></li>
 </ul>
 </div><div class="column" style="width:50%;">
 <ul>
-<li>I use Claude Code daily with <code>/effort max</code> to
+<li>I use Claude and Codex daily with <code>/effort max</code> to
 <ul>
 <li>Suggest code plans and write code</li>
 <li>Check code output vs.&nbsp;prompts before I check it myself</li>
@@ -1333,8 +1717,20 @@
 </div>
 </div>
 </div>
+<aside class="notes">
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
-<section id="section-11" class="slide level2">
+<section id="section-12" class="slide level2">
 <h2></h2>
 <div class="quarto-figure quarto-figure-center">
 <figure>
@@ -1344,147 +1740,194 @@
 <div class="callout callout-note no-icon callout-style-simple">
 <div class="callout-body">
 <div class="callout-content">
-<p>Please write down your intentions for this class on Canvas. How will you measure your effort? Please don’t say grades alone; grades are outcomes, not inputs. Measurement is central in analytics; you cannot manage what you do not measure.</p>
+<p>Please write down your intentions for this class in this week’s handwritten notes. How will you measure your effort? Please don’t say grades alone; grades are outcomes, not inputs. Enter a metric that you can control directly.</p>
 </div>
 </div>
 </div>
+<aside class="notes">
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
-<section id="coding-script" class="slide level2">
-<h2>Coding &amp; Script</h2>
-<div class="columns">
-<div class="column" style="width:75%;">
+<section id="using-an-llm-to-learn-r" class="slide level2">
+<h2>Using an LLM to learn R</h2>
+<div style="font-size: 0.75em;">
 <ul>
-<li>Conjecture: <br>(debugging difficulty) is exponential in (lines of code)</li>
-<li>We can code fast or slow. “Go slow to go fast”</li>
-<li>Pipe: y &lt;- f(g(x)) is the same as y &lt;- x |&gt; g |&gt; f
+<li>Give context: “I am learning R. Here is the whole script and a description of the data.”</li>
+<li>Ask for explanations: “Explain what line 43 does.”</li>
+<li>Ask about errors: “Here is the error message. What does it mean?”</li>
+<li>Ask for critique: “I wrote this chart code. What would an expert change, and why?”</li>
+<li>Ask for practice: “Quiz me on <code>group_by</code> and <code>summarize</code> with 3 short questions.”</li>
+<li>Run generated code 1 line at a time, and check each result against what you expected</li>
+<li>New to R, or rusty? A free course takes about 5 hours
 <ul>
-<li>Old pipe was %&gt;% ; remains widely used</li>
+<li><a href="https://r4ds.hadley.nz/" target="_blank">R for Data Science (2e)</a>, chapters <a href="https://r4ds.hadley.nz/data-visualize.html" target="_blank">1</a>, <a href="https://r4ds.hadley.nz/workflow-basics.html" target="_blank">2</a>, <a href="https://r4ds.hadley.nz/data-transform.html" target="_blank">3</a>, <a href="https://r4ds.hadley.nz/workflow-style.html" target="_blank">4</a> and the start of <a href="https://r4ds.hadley.nz/data-import.html" target="_blank">7</a></li>
 </ul></li>
 </ul>
+</div>
 <div class="callout callout-note no-icon callout-style-simple">
 <div class="callout-body">
 <div class="callout-content">
-<p>Bad habit: Write the whole script, run it, see where it breaks. Good habit: test each chunk before writing the next one.</p>
+<p>Generative AI is allowed and encouraged on coding competitions and coding exercises. However, quizzes test your conceptual understanding of code without AI access. Hence, you should make sure you fully understand class scripts and competition code.</p>
 </div>
 </div>
 </div>
-</div><div class="column" style="width:25%;">
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img data-src="images/turtoise.jpg" class="quarto-figure quarto-figure-center" height="180"></p>
-</figure>
+<div class="source-url">
+<p><a href="https://arxiv.org/abs/2601.20245" target="_blank">Shen &amp; Tamkin (2026)</a> | <a href="https://www.tidyverse.org/blog/2025/04/learn-tidyverse-ai/" target="_blank">Çetinkaya-Rundel (2025)</a></p>
 </div>
-</div></div>
-</section>
-<section id="todays-script" class="slide level2">
-<h2>Today’s script</h2>
-<ul>
-<li>Data Import/export</li>
-<li>Data manipulation, summarization</li>
-<li>5 verbs: Summarize, select, filter, arrange, mutate, group_by</li>
-<li>Univariate statistics</li>
-<li>Univariate plots</li>
-<li>Bivariate statistics</li>
-<li>Bivariate plots</li>
-</ul>
-<p><img data-src="images/scroll.jpg" class="absolute" style="bottom: 20px; right: 20px; height: 100px; "></p>
+<aside class="notes">
+
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section></section>
 <section>
 <section id="wrapping-up" class="title-slide slide level1 center">
 <h1>Wrapping up</h1>
+<aside class="notes">
 
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="week-1-competition" class="slide level2 smaller">
 <h2>Week 1 Competition</h2>
 <div style="font-size: 0.7em;">
 <table class="caption-top">
+<colgroup>
+<col style="width: 24%">
+<col style="width: 27%">
+<col style="width: 24%">
+<col style="width: 24%">
+</colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: center;">Week (relative to endorsement)</th>
-<th style="text-align: center;">Region</th>
-<th style="text-align: center;">Goya sales</th>
+<th style="text-align: center;">Quarter</th>
+<th style="text-align: center;">Airline</th>
+<th style="text-align: center;">Domestic passengers (millions)</th>
+<th style="text-align: center;">Change from a year earlier</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: center;">-4</td>
-<td style="text-align: center;">Right-leaning</td>
-<td style="text-align: center;">87</td>
+<td style="text-align: center;">2024 Q3</td>
+<td style="text-align: center;">Southwest</td>
+<td style="text-align: center;">43.7</td>
+<td style="text-align: center;">+0.4%</td>
 </tr>
 <tr class="even">
-<td style="text-align: center;">-3</td>
-<td style="text-align: center;">Right-leaning</td>
-<td style="text-align: center;">85</td>
+<td style="text-align: center;">2024 Q4</td>
+<td style="text-align: center;">Southwest</td>
+<td style="text-align: center;">41.7</td>
+<td style="text-align: center;">-4.9%</td>
 </tr>
 <tr class="odd">
-<td style="text-align: center;">-2</td>
-<td style="text-align: center;">Right-leaning</td>
-<td style="text-align: center;">87</td>
+<td style="text-align: center;">2025 Q1</td>
+<td style="text-align: center;">Southwest</td>
+<td style="text-align: center;">36.1</td>
+<td style="text-align: center;">-9.1%</td>
 </tr>
 <tr class="even">
-<td style="text-align: center;">-1</td>
-<td style="text-align: center;">Right-leaning</td>
-<td style="text-align: center;">90</td>
+<td style="text-align: center;">2025 Q2</td>
+<td style="text-align: center;">Southwest</td>
+<td style="text-align: center;">43.2</td>
+<td style="text-align: center;">-6.1%</td>
 </tr>
 <tr class="odd">
-<td style="text-align: center;">0</td>
-<td style="text-align: center;">Right-leaning</td>
-<td style="text-align: center;">140</td>
+<td style="text-align: center;">2025 Q3</td>
+<td style="text-align: center;">Southwest</td>
+<td style="text-align: center;">42.9</td>
+<td style="text-align: center;">-1.9%</td>
 </tr>
 <tr class="even">
-<td style="text-align: center;">1</td>
-<td style="text-align: center;">Right-leaning</td>
-<td style="text-align: center;">133</td>
+<td style="text-align: center;">2025 Q4</td>
+<td style="text-align: center;">Southwest</td>
+<td style="text-align: center;">42.2</td>
+<td style="text-align: center;">+1.2%</td>
 </tr>
 <tr class="odd">
-<td style="text-align: center;">2</td>
-<td style="text-align: center;">Right-leaning</td>
-<td style="text-align: center;">110</td>
+<td style="text-align: center;">2026 Q1</td>
+<td style="text-align: center;">Southwest</td>
+<td style="text-align: center;">36.4</td>
+<td style="text-align: center;">+0.8%</td>
 </tr>
 <tr class="even">
-<td style="text-align: center;">3</td>
-<td style="text-align: center;">Right-leaning</td>
-<td style="text-align: center;">95</td>
+<td style="text-align: center;">2026 Q2</td>
+<td style="text-align: center;">Southwest</td>
+<td style="text-align: center;">43.4</td>
+<td style="text-align: center;">+0.4%</td>
 </tr>
 <tr class="odd">
-<td style="text-align: center;">-4</td>
-<td style="text-align: center;">Left-leaning</td>
-<td style="text-align: center;">158</td>
+<td style="text-align: center;">2024 Q3</td>
+<td style="text-align: center;">Other US airlines</td>
+<td style="text-align: center;">177.9</td>
+<td style="text-align: center;">+4.5%</td>
 </tr>
 <tr class="even">
-<td style="text-align: center;">-3</td>
-<td style="text-align: center;">Left-leaning</td>
-<td style="text-align: center;">159</td>
+<td style="text-align: center;">2024 Q4</td>
+<td style="text-align: center;">Other US airlines</td>
+<td style="text-align: center;">171.2</td>
+<td style="text-align: center;">+3.4%</td>
 </tr>
 <tr class="odd">
-<td style="text-align: center;">-2</td>
-<td style="text-align: center;">Left-leaning</td>
-<td style="text-align: center;">158</td>
+<td style="text-align: center;">2025 Q1</td>
+<td style="text-align: center;">Other US airlines</td>
+<td style="text-align: center;">154.8</td>
+<td style="text-align: center;">+0.3%</td>
 </tr>
 <tr class="even">
-<td style="text-align: center;">-1</td>
-<td style="text-align: center;">Left-leaning</td>
-<td style="text-align: center;">159</td>
+<td style="text-align: center;">2025 Q2</td>
+<td style="text-align: center;">Other US airlines</td>
+<td style="text-align: center;">177.0</td>
+<td style="text-align: center;">-0.4%</td>
 </tr>
 <tr class="odd">
-<td style="text-align: center;">0</td>
-<td style="text-align: center;">Left-leaning</td>
-<td style="text-align: center;">176</td>
+<td style="text-align: center;">2025 Q3</td>
+<td style="text-align: center;">Other US airlines</td>
+<td style="text-align: center;">177.9</td>
+<td style="text-align: center;">+0.0%</td>
 </tr>
 <tr class="even">
-<td style="text-align: center;">1</td>
-<td style="text-align: center;">Left-leaning</td>
-<td style="text-align: center;">170</td>
+<td style="text-align: center;">2025 Q4</td>
+<td style="text-align: center;">Other US airlines</td>
+<td style="text-align: center;">167.4</td>
+<td style="text-align: center;">-2.2%</td>
 </tr>
 <tr class="odd">
-<td style="text-align: center;">2</td>
-<td style="text-align: center;">Left-leaning</td>
-<td style="text-align: center;">162</td>
+<td style="text-align: center;">2026 Q1</td>
+<td style="text-align: center;">Other US airlines</td>
+<td style="text-align: center;">155.2</td>
+<td style="text-align: center;">+0.3%</td>
 </tr>
 <tr class="even">
-<td style="text-align: center;">3</td>
-<td style="text-align: center;">Left-leaning</td>
-<td style="text-align: center;">158</td>
+<td style="text-align: center;">2026 Q2</td>
+<td style="text-align: center;">Other US airlines</td>
+<td style="text-align: center;">175.7</td>
+<td style="text-align: center;">-0.7%</td>
 </tr>
 </tbody>
 </table>
@@ -1492,34 +1935,76 @@
 <div class="callout callout-note no-icon callout-style-simple">
 <div class="callout-body">
 <div class="callout-content">
-<p>Visualize Goya’s weekly average sales in right- and left-leaning regions pre/post a major endorsement.<br>Data: <code>goyadata &lt;- readRDS(url("https://raw.githubusercontent.com/kennethcwilbur/mgt100/main/data/goya_sales.rds"))</code></p>
-<p>Your visualization should make a clear point and be very easy to understand. Submit your R script and visualization on Canvas.</p>
+<p>Southwest ended “bags fly free” for flights booked on or after May 28, 2025. Visualize monthly domestic passengers on Southwest and on other US airlines before and after that date. The table shows quarterly totals of the monthly file.<br>Data: <code>swdata &lt;- read_csv("https://raw.githubusercontent.com/kennethcwilbur/mgt100/main/data/southwest_passengers.csv")</code></p>
+<p>Your visualization should make a clear point and be very easy to understand. Submit your R script and visualization on Canvas.<br>Submit 1 .R file and 1 .png file.</p>
 </div>
 </div>
+</div>
+<div class="source-url">
+<p><a href="https://www.transtats.bts.gov/Data_Elements.aspx?Data=1" target="_blank">Bureau of Transportation Statistics (2026)</a> | <a href="https://investors.southwest.com/news-events/press-releases/detail/1864/southwest-airlines-outlines-changes-to-drive-revenue-growth-and-reward-its-most-loyal-customers" target="_blank">Southwest Airlines (2025)</a></p>
 </div>
 <p><img data-src="images/competition.png" class="absolute" style="bottom: 20px; right: 20px; height: 120px; "></p>
+<aside class="notes">
+
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="recap" class="slide level2">
 <h2>Recap</h2>
 <ul>
 <li>Customer analytics : <br>Using customer data to improve decisions</li>
-<li>Data Viz is the first step in customer analytics</li>
+<li>Data Viz is the most important step in customer analytics</li>
 <li>Marketing : Meeting customer needs profitably</li>
 <li>Analytics types: <br>Descriptive, Diagnostic, Predictive, Prescriptive</li>
-<li>Summarize, select, filter, arrange, mutate, group_by</li>
 </ul>
 <p><img data-src="images/recap.png" class="absolute" style="bottom: 20px; right: 20px; height: 100px; "></p>
+<aside class="notes">
+
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="going-further" class="slide level2">
 <h2>Going further</h2>
 <ul>
 <li><a href="https://clauswilke.com/dataviz/telling-a-story.html" target="_blank">Data-enabled storytelling (Wilke 2019)</a></li>
-<li><a href="https://www.youtube.com/watch?v=HPJn1CMvtmI" target="_blank">GGplot2 YT video</a></li>
+<li><a href="https://www.youtube.com/watch?v=HPJn1CMvtmI" target="_blank">ggplot2 YT video</a></li>
+<li><a href="https://www.reddit.com/r/dataisbeautiful/" target="_blank">r/dataisbeautiful</a>: new charts every day, with critiques in the comments</li>
 <li><a href="https://ggplot2-book.org/" target="_blank">Elegant Graphics for Data Analysis (3e)</a></li>
 <li><a href="https://www.bigbookofr.com/" target="_blank">Big Book of R</a>: Lovingly curated, well organized, free resource directory for nearly any R problem</li>
 <li><a href="https://drive.google.com/file/d/1tCpTd3kaodD4FPgUF5dUjol1RhuZUXao/view?usp=drive_link" target="_blank">A Layered Grammar of Graphics (Wickham 2007)</a></li>
 </ul>
 <p><img data-src="images/takingoff.png" class="absolute" style="bottom: 20px; right: 20px; height: 100px; "></p>
+<aside class="notes">
+
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 
 </section></section>
     </div>
@@ -1738,6 +2223,93 @@
           RevealZoom
         ]
       });
+    </script>
+    <style>
+    .reveal .break-timer { font-variant-numeric: tabular-nums; }
+    /* Version 3 layout: the countdown on a centred line of its own. */
+    .reveal .break-timer-line { text-align: center; font-size: 1.4em; font-weight: 600; margin: 0.3em 0 0.3em 0; }
+    /* Version 4 layout: a block in the lower right corner of the slide holds the stretching cartoon and, under it, the countdown.
+       The callout stops short of the block so that the 2 never overlap. */
+    /* The block is placed from the top of the slide, because the printed PDF measures "bottom" from a different edge. */
+    .reveal .stretch-break .break-corner { position: absolute; right: 0; top: 428px; width: 210px; text-align: center; line-height: 1.1; }
+    .reveal .stretch-break .break-corner p { margin: 0; }
+    .reveal .stretch-break .break-corner .break-timer { display: block; font-size: 0.72em; font-weight: 600; margin-top: 2px; }
+    .reveal .stretch-break .callout { margin-right: 220px; }
+
+    .sbc { overflow: visible; }
+    .sbc .sbc-fig { transform-origin: 100px 210px; animation: sbc-fig 7s ease-in-out infinite; }
+    .sbc .sbc-armL { animation: sbc-armL 7s ease-in-out infinite; }
+    .sbc .sbc-armR { animation: sbc-armR 7s ease-in-out infinite; }
+    .sbc .sbc-open { animation: sbc-open 7s linear infinite; }
+    .sbc .sbc-shut { animation: sbc-shut 7s linear infinite; }
+    .sbc .sbc-smile { animation: sbc-open 7s linear infinite; }
+    .sbc .sbc-yawn { animation: sbc-shut 7s linear infinite; }
+    @keyframes sbc-fig {
+      0%, 12% { transform: rotate(0deg) scale(1, 1); }
+      28% { transform: rotate(0deg) scale(0.96, 1.08); }
+      40% { transform: rotate(-9deg) scale(0.96, 1.08); }
+      52% { transform: rotate(9deg) scale(0.96, 1.08); }
+      64% { transform: rotate(0deg) scale(0.96, 1.08); }
+      78%, 100% { transform: rotate(0deg) scale(1, 1); }
+    }
+    @keyframes sbc-armL { 0%, 12% { transform: rotate(10deg); } 28%, 64% { transform: rotate(146deg); } 78%, 100% { transform: rotate(10deg); } }
+    @keyframes sbc-armR { 0%, 12% { transform: rotate(-10deg); } 28%, 64% { transform: rotate(-146deg); } 78%, 100% { transform: rotate(-10deg); } }
+    @keyframes sbc-open { 0%, 16% { opacity: 1; } 20%, 68% { opacity: 0; } 72%, 100% { opacity: 1; } }
+    @keyframes sbc-shut { 0%, 16% { opacity: 0; } 20%, 68% { opacity: 1; } 72%, 100% { opacity: 0; } }
+    /* A still picture (the printed PDF) shows the figure at full stretch. */
+    .sbc-static .sbc * { animation-play-state: paused !important; animation-delay: -1.96s !important; }
+    </style>
+    <script>
+    // Stretch break countdown.
+    // A slide that holds an element with class "break-timer" counts down from 1:00 each time
+    // the slide is shown. At zero the element shows the go-forward message.
+    // The element's own text supplies the label, for example "Stretch break 1:00".
+    // The printed PDF keeps the starting text, because the countdown is switched off in print view.
+    // In print view the cartoons also hold still at full stretch (class "sbc-static").
+    (function () {
+      var SECONDS = 60;
+      var DONE = "OK, let's go forward!";
+      var tick = null;
+      var current = null;
+      function clock(s) { return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
+      function stop() {
+        if (tick) { clearInterval(tick); tick = null; }
+        if (current) {
+          current.textContent = current.dataset.label + " " + clock(SECONDS);
+          current.classList.remove("break-done");
+          current = null;
+        }
+      }
+      function start(slide) {
+        stop();
+        var el = slide ? slide.querySelector(".break-timer") : null;
+        if (!el) return;
+        if (!el.dataset.label) el.dataset.label = el.textContent.replace(/\s*\d+:\d\d\s*$/, "");
+        current = el;
+        var end = Date.now() + SECONDS * 1000;
+        function show() {
+          var left = Math.max(0, Math.ceil((end - Date.now()) / 1000));
+          if (left > 0) {
+            el.textContent = el.dataset.label + " " + clock(left);
+          } else {
+            el.textContent = DONE;
+            el.classList.add("break-done");
+            clearInterval(tick);
+            tick = null;
+          }
+        }
+        show();
+        tick = setInterval(show, 250);
+      }
+      function setup() {
+        if (/print-pdf/.test(window.location.search)) { document.documentElement.classList.add("sbc-static"); return; }
+        if (!window.Reveal || !Reveal.on) { setTimeout(setup, 100); return; }
+        Reveal.on("slidechanged", function (e) { start(e.currentSlide); });
+        if (Reveal.isReady && Reveal.isReady()) start(Reveal.getCurrentSlide());
+        else Reveal.on("ready", function (e) { start(e.currentSlide); });
+      }
+      setup();
+    })();
     </script>
     <script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {

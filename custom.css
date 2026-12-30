@@ -6,12 +6,32 @@
     size: 10.9375in 7.2917in;
     margin: 0;
   }
+  /* Hide the notes-plugin PANEL (otherwise prints junk blank + "Speaker notes" pages) but
+     never the per-slide .speaker-notes-pdf elements, which exist only when the deck is
+     rendered with show-notes (quarto render --metadata-file with "show-notes: separate-page") */
+  .reveal .speaker-notes:not(.speaker-notes-pdf),
+  .reveal .overlay,
+  .reveal .aria-status {
+    display: none !important;
+  }
 }
 
 /* Clip any residual overflow in print-pdf mode.
    This helps but cannot prevent all page splits — content must fit within slides. */
 html.print-pdf .reveal .slides section {
   overflow: hidden !important;
+}
+
+/* No border on computational figures (img.quarto-figure picks one up otherwise) */
+.reveal img.quarto-figure {
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Bottom progress bar: thicker and on-brand (reveal's default 3px is nearly invisible) */
+.reveal .progress {
+  height: 6px;
+  color: #107895;
 }
 
 /* Darker body text color (default template uses #131516) */

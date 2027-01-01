@@ -1,9 +1,6 @@
 // First day of instruction of each UCSD quarter. index.html uses this list to open the current week.
-// Written 2026-12-21 by scripts/make_ucsd_calendar.R from the pages listed at https://blink.ucsd.edu/instructors/resources/academic/calendars/index.html
+// Written 2027-01-01 by scripts/make_ucsd_calendar.R from the pages listed at https://blink.ucsd.edu/instructors/resources/academic/calendars/index.html
 var UCSD_QUARTERS = [
-  {quarter: "Fall 2025", instruction_begins: "2025-09-25"},
-  {quarter: "Winter 2026", instruction_begins: "2026-01-05"},
-  {quarter: "Spring 2026", instruction_begins: "2026-03-30"},
   {quarter: "Fall 2026", instruction_begins: "2026-09-24"},
   {quarter: "Winter 2027", instruction_begins: "2027-01-04"},
   {quarter: "Spring 2027", instruction_begins: "2027-03-29"},
